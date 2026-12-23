@@ -1,7 +1,7 @@
 /* Dashboard Lapangan SBP – service worker: offline dengan data terakhir */
-const V = 'sbp-v7';
+const V = 'sbp-v8';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'img/logo_mageta.png', 'img/logo_sbp.png',
-  'img/icon-mri-b-192.png', 'img/icon-mri-b-512.png', 'img/icon-mri-b-180.png'];
+  'img/icon-mri-b-192.png', 'img/icon-mri-b-512.png', 'img/icon-mri-b-180.png', 'img/icon-mri-any-192.png', 'img/icon-mri-any-512.png', 'img/splash-mark.png', 'img/splash-text.png'];
 const DATA = ['data.json', 'rencana.json'];
 const MAPS = Array.from({length: 12}, (_, i) => `rencana/p${i + 1}.jpg`);
 
