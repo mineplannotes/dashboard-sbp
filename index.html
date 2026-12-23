@@ -441,6 +441,16 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt>Tonase dome</dt><dd>Increment × ton/increment × SF</dd>
    <dt>Blending</dt><dd>Rata-rata kadar tertimbang tonase</dd>
   </dl></div>
+  <div class="card"><h3 style="margin-bottom:10px">Ringkasan mingguan</h3><dl>
+   <dt>Minggu</dt><dd>Periode minggu sesuai plan mingguan Production Schedule (Mg 1 = 1–6, Mg 2 = 7–13, dst.)</dd>
+   <dt>Minggu A · B</dt><dd>A = minggu pembanding (biru) · B = minggu yang dievaluasi (oranye); selisih = B dibanding A</dd>
+   <dt>Basis perbandingan</dt><dd>Jumlah hari sama: hari ke-1 s/d n pada kedua minggu (n = hari data paling sedikit) · Seluruh hari tersedia: semua hari data tiap minggu</dd>
+   <dt>Minggu berjalan</dt><dd>Minggu yang datanya belum lengkap; plan diproporsikan sesuai jumlah hari data</dd>
+   <dt>Capaian plan</dt><dd>Produksi ore aktual ÷ plan pada periode yang sama</dd>
+   <dt>Rit/DT/hari</dt><dd>Total rit owner ÷ jumlah DT-hari owner tersebut</dd>
+   <dt>Komposisi jam kerja</dt><dd>Rata-rata jam per unit alat berat per hari dari Daily Report Status Unit: Working · Standby · Breakdown · Hujan (rain/licin) · Delay (late start, premature stop) · Istirahat (rest, meal, change shift, pray) · Rutin (P2H, refuel) · ELS (end long shift)</dd>
+   <dt>Grade dome</dt><dd>HGO · MGO · LGO mengikuti kelas kadar Ni · WAITING = dome belum ada hasil analisa</dd>
+  </dl></div>
   <div class="card"><h3 style="margin-bottom:10px">Satuan dan warna</h3><dl>
    <dt>bcm</dt><dd>Volume in-situ (bank cubic metre)</dd>
    <dt>wmt</dt><dd>Ton basah (wet metric ton)</dd>
@@ -450,6 +460,11 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt><span class="bad">Merah</span></dt><dd>Di bawah target atau di luar spec</dd>
    <dt><span class="good">Hijau</span></dt><dd>Memenuhi target</dd>
    <dt>–</dt><dd>Data tidak tersedia</dd>
+   <dt>pt</dt><dd>Poin persentase (selisih dua nilai %)</dd>
+   <dt>▲ ▼</dt><dd>Naik · turun dibanding hari (atau minggu) pembanding; hijau = membaik, merah = memburuk</dd>
+   <dt>Grafik kecil</dt><dd>Tren 7 hari terakhir pada kartu KPI</dd>
+   <dt>Candlestick</dt><dd>Badan = selisih produksi aktual terhadap plan harian; hijau di atas plan, merah di bawah plan</dd>
+   <dt>Mode offline</dt><dd>Tampilan data terakhir yang tersimpan di perangkat saat tidak ada sinyal</dd>
   </dl></div>
  </div>
 </section>
