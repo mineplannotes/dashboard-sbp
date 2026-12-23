@@ -503,7 +503,8 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt>Blending</dt><dd>Rata-rata kadar tertimbang tonase</dd>
   </dl></div>
   <div class="card"><h3 style="margin-bottom:10px">Kesiapan unit pagi</h3><dl>
-   <dt>Laporan PJO</dt><dd>Diisi PJO owner/vendor melalui formulir sebelum aktivitas; satu laporan per owner per jenis unit per hari (laporan terakhir yang dipakai)</dd>
+   <dt>Laporan PJO</dt><dd>Diisi PJO owner/vendor melalui formulir sebelum aktivitas; satu laporan per owner per jenis unit per hari</dd>
+   <dt>Laporan ganda</dt><dd>Bila PJO mengirim lebih dari sekali untuk owner, jenis unit dan tanggal yang sama, yang dipakai laporan terakhir (cap waktu terbaru); nomor unit yang tertulis dua kali dihitung satu</dd>
    <dt>Terdaftar · Siap</dt><dd>Jumlah unit menurut laporan PJO</dd>
    <dt>Kesiapan</dt><dd>Unit siap ÷ unit terdaftar · hijau ≥ 85%, kuning 70–84%, merah &lt; 70%</dd>
    <dt>Unit tidak siap</dt><dd>Breakdown · tanpa operator · servis terjadwal · standby/lainnya, beserta perkiraan siap</dd>
@@ -1075,7 +1076,7 @@ window.wkDraw=function(data){if(!data)return;D={spec:data.cfg.spec_barging,cfg:d
 </script>
 <script>
 (function(){
-const KSP_CSV='__KSP_CSV__';
+const KSP_CSV='https://docs.google.com/spreadsheets/d/e/2PACX-1vQJ5fmPTFX_wdWFjde1dCZtiI--Q2cqyohtZ9SMD8gWgTVMOQykNCmc6Uc-ENuV1ScZLRFvz0QrbXjt/pub?gid=769704206const KSP_CSV='__KSP_CSV__'single=trueconst KSP_CSV='__KSP_CSV__'output=csv';
 const OWN={DT:['DMJ','IMI','KJI','PKP'],A2B:['AMJ','AMR','CCMS','DUA','GSS','JTS','PKP','RNP','SBP']};
 const $=id=>document.getElementById(id);let rows=[],grp='all',DD=null,timer=null,fetchedAt=null;
 const nf=(v,d=0)=>v==null||isNaN(v)?'–':v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1084,15 +1085,16 @@ function csv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++)
 function pdate(s){s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m){let a=+m[1],b=+m[2];let d=a,mo=b;if(b>12){d=b;mo=a}return`${m[3]}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}return null}
 function ptime(s){const m=(s||'').match(/(\d{1,2})[:.](\d{2})/);return m?m[1].padStart(2,'0')+'.'+m[2]:''}
-const units=s=>(s||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+const units=s=>{const seen=new Set();return(s||'').split(/[,;\n]+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>{if(!x||/^(-|tidak ada|nihil|kosong|0)$/i.test(x))return false;const k=x.toUpperCase().replace(/[\s\-]/g,'');if(seen.has(k))return false;seen.add(k);return true})};
 function parse(t){const a=csv(t);if(a.length<2)return[];const H=a[0].map(h=>h.toLowerCase());const ix=k=>H.findIndex(h=>k.some(x=>h.includes(x)));
- const c={ts:ix(['timestamp','stempel']),d:ix(['tanggal']),o:ix(['owner','vendor']),p:ix(['nama pjo','pjo']),j:ix(['jenis']),reg:ix(['terdaftar']),rd:H.findIndex(h=>/jumlah.*siap/.test(h)),bd:ix(['breakdown']),op:ix(['tanpa operator']),sv:ix(['servis']),sb:ix(['standby','lainnya']),eta:ix(['perkiraan']),p2:ix(['p2h']),nt:ix(['catatan'])};
+ const c={ts:ix(['cap waktu','timestamp','stempel']),d:ix(['tanggal']),o:H.findIndex(h=>/owner|vendor/.test(h)&&!/lainnya/.test(h)),ol:H.findIndex(h=>/owner.*lainnya|vendor.*lainnya/.test(h)),p:ix(['nama pjo','pjo']),j:ix(['jenis']),reg:ix(['terdaftar']),rd:H.findIndex(h=>/jumlah.*siap/.test(h)),bd:ix(['breakdown']),op:ix(['tanpa operator']),sv:ix(['servis']),sb:H.findIndex(h=>/standby/.test(h)||(/lainnya/.test(h)&&!/owner|vendor/.test(h))),eta:ix(['perkiraan']),p2:ix(['p2h']),nt:ix(['catatan'])};
  if(c.rd<0)c.rd=H.findIndex(h=>/^siap|unit siap/.test(h));
  const g=(r,k)=>c[k]>=0?(r[c[k]]||'').trim():'';const map={};
- a.slice(1).forEach(r=>{const d=pdate(g(r,'d'))||pdate(g(r,'ts'));const o=g(r,'o').toUpperCase();const j=g(r,'j')||'Lainnya';if(!d||!o)return;
-  const grp=/dump|dt\b|truck/i.test(j)?'DT':'A2B';const k=d+'|'+o+'|'+j;
+ a.slice(1).forEach(r=>{const d=pdate(g(r,'d'))||pdate(g(r,'ts'));let o=g(r,'o').toUpperCase().trim();if((!o||/^LAINNYA/.test(o))&&g(r,'ol'))o=g(r,'ol').toUpperCase().trim();const j0=g(r,'j').replace(/\s+/g,' ')||'Lainnya';const j=j0.charAt(0).toUpperCase()+j0.slice(1).toLowerCase();if(!d||!o)return;
+  const grp=/dump|dt\b|truck/i.test(j)?'DT':'A2B';const k=d+'|'+o+'|'+j.toLowerCase();
   const rec={d,o,j,grp,pjo:g(r,'p'),ts:g(r,'ts'),jam:ptime(g(r,'ts')),reg:parseFloat(g(r,'reg'))||0,rd:parseFloat(g(r,'rd'))||0,bd:units(g(r,'bd')),op:units(g(r,'op')),sv:units(g(r,'sv')),sb:units(g(r,'sb')),eta:g(r,'eta'),p2h:g(r,'p2'),nt:g(r,'nt')};
-  map[k]=rec});return Object.values(map)}
+  const pv=map[k];if(pv&&tsv(pv.ts)>tsv(rec.ts))return;map[k]=rec});return Object.values(map)}
+function tsv(s){const m=(s||'').match(/(\d{1,4})[\/-](\d{1,2})[\/-](\d{2,4})\D+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?/);if(!m)return 0;let y,mo,d;if(m[1].length===4){y=+m[1];mo=+m[2];d=+m[3]}else{d=+m[1];mo=+m[2];y=+m[3]}return Date.UTC(y,mo-1,d,+m[4],+m[5],+(m[6]||0))}
 function load(force){if(!KSP_CSV||KSP_CSV.indexOf('__')===0){draw();return}
  $('kspSt').textContent='Memuat…';
  fetch(KSP_CSV+(KSP_CSV.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{rows=parse(t);fetchedAt=new Date();try{localStorage.setItem('kspCache',JSON.stringify({t,at:+fetchedAt}))}catch(e){}draw()})
