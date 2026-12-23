@@ -60,6 +60,29 @@ svg text{font-size:11.5px}
 <style id="mfit">.scroll{background:linear-gradient(to right,var(--card) 30%,transparent),linear-gradient(to left,var(--card) 30%,transparent) right,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.18),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),transparent) right;background-repeat:no-repeat;background-size:40px 100%,40px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll;-webkit-overflow-scrolling:touch}.kpi{min-width:0;overflow:hidden}.kpi .v{white-space:nowrap;max-width:100%}.kpi .v small{font-size:.55em;color:var(--mut);font-family:inherit;letter-spacing:0;font-weight:600}.kpi .k,.kpi .d{overflow-wrap:anywhere}
 @media(max-width:600px){#tabbar{-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}.kpi .v{font-size:21px}.card{min-width:0}.sub{overflow-wrap:anywhere}}</style>
 <style id="net">.netst{position:sticky;top:0;z-index:60;background:#ffa94d;color:#1a1a1a;font-size:13.5px;font-weight:600;text-align:center;padding:7px 12px;line-height:1.35}.netst.on{background:#2b8a3e;color:#fff}</style>
+<style id="wkcss">
+#mingguan{--wA:#4dabf7;--wB:#f07c1b}
+#mingguan .wpick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0 8px}
+#mingguan .wpick label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+#mingguan .wpick select{min-width:170px}
+#mingguan .vs{font-weight:800;color:var(--mut);padding-bottom:10px}
+#mingguan .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+#mingguan .wnote{font-size:12.5px;color:var(--amber);margin:4px 0 14px}
+#mingguan .wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:8px}
+#mingguan .wk .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+#mingguan .wk .l{font-size:12px;color:var(--mut);margin-bottom:4px}
+#mingguan .wk .b{color:var(--wB);font-size:22px;font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#mingguan .wk .a{color:var(--wA);font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+#mingguan .wk small{font-size:.6em;color:var(--mut);font-weight:400}
+#mingguan .wk .d{font-size:12px;margin-top:4px;font-weight:600}
+#mingguan .u{color:var(--up)}#mingguan .dn{color:var(--down)}#mingguan .nt{color:var(--mut)}
+#mingguan .wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:12px}
+#mingguan .wc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px}
+#mingguan .wc h3{margin:0;font-size:14.5px}#mingguan .wc .s{font-size:12px;color:var(--mut);margin:2px 0 6px}
+#mingguan svg{width:100%;height:auto;display:block}#mingguan svg text{fill:var(--mut)}#mingguan svg text.ink{fill:var(--ink)}#mingguan svg .gl{stroke:var(--line)}#mingguan svg .pl{stroke:var(--mut)}#mingguan svg .mk{stroke:var(--ink)}
+#mingguan .lg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:2px 0 4px;flex-wrap:wrap}
+#mingguan td.tA,#mingguan th.tA{color:var(--wA)}#mingguan td.tB,#mingguan th.tB{color:var(--wB);font-weight:700}
+</style>
 </head>
 <body>
 <div id="netst" class="netst" hidden role="status"></div>
@@ -96,7 +119,7 @@ svg text{font-size:11.5px}
 .bgd summary{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;cursor:pointer;list-style:none;min-height:28px}.bgd summary::-webkit-details-marker{display:none}.bgd .chev{display:inline-block;transition:transform .15s;color:var(--mut)}.bgd[open] .chev{transform:rotate(90deg)}
 </style>
 <nav class="tabbar" aria-label="Bagian dashboard"><div class="wrap" role="tablist" id="tabbar">
- <button role="tab" data-t="rencana">Rencana</button><button role="tab" data-t="produksi">Produksi</button><button role="tab" data-t="barging">Barging</button><button role="tab" data-t="stok">Stok</button><button role="tab" data-t="alat">Alat &amp; DT</button><button role="tab" data-t="solar">Solar</button><button role="tab" data-t="kadar">Kadar</button><button role="tab" data-t="jam">Jam Kerja</button><button role="tab" data-t="kalk">Kalkulator</button><button role="tab" data-t="parameter">Parameter</button>
+ <button role="tab" data-t="rencana">Rencana</button><button role="tab" data-t="mingguan">Mingguan</button><button role="tab" data-t="produksi">Produksi</button><button role="tab" data-t="barging">Barging</button><button role="tab" data-t="stok">Stok</button><button role="tab" data-t="alat">Alat &amp; DT</button><button role="tab" data-t="solar">Solar</button><button role="tab" data-t="kadar">Kadar</button><button role="tab" data-t="jam">Jam Kerja</button><button role="tab" data-t="kalk">Kalkulator</button><button role="tab" data-t="parameter">Parameter</button>
 </div></nav>
 
 <style>.rh-al{border-left:5px solid var(--red);background:var(--ld4)}.rh-al p{margin:4px 0;font-size:13.5px}
@@ -112,6 +135,29 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
   <p class="sub" style="margin-top:8px">Ketuk peta untuk tampilan penuh.</p></div>
 </section>
 
+<section class="sec wrap tabpane" data-tab="mingguan" id="mingguan">
+ <h2>Ringkasan Mingguan</h2><p class="sub">Perbandingan kinerja antar minggu. Pilih minggu pembanding (A) dan minggu yang dievaluasi (B). Periode minggu mengikuti Production Schedule.</p>
+ <div class="wpick"><label><span><i class="sw" style="background:var(--wA)"></i>Minggu A (pembanding)</span><select id="wkA"></select></label><div class="vs">vs</div>
+ <label><span><i class="sw" style="background:var(--wB)"></i>Minggu B (dievaluasi)</span><select id="wkB"></select></label>
+ <label><span>Basis perbandingan</span><select id="wkM"><option value="eq">Jumlah hari sama</option><option value="all">Seluruh hari tersedia</option></select></label></div>
+ <div class="wnote" id="wkNote"></div>
+ <div class="wk" id="wkK"></div>
+ <h2>Produksi</h2><div class="wg">
+ <div class="wc"><h3>Produksi ore harian</h3><div class="s">ton per hari · garis putus-putus = plan harian minggu B</div><div class="lg wlg"></div><svg id="wc1"></svg></div>
+ <div class="wc"><h3>Produksi per front</h3><div class="s">ton · garis tebal = plan minggu B (sesuai jumlah hari)</div><div class="lg wlg"></div><svg id="wc2"></svg></div></div>
+ <h2>Alat berat &amp; jam kerja</h2><div class="wg">
+ <div class="wc"><h3>PA &amp; EU alat berat</h3><div class="s">rata-rata harian (%) · garis = target</div><div class="lg wlg"></div><svg id="wc3"></svg></div>
+ <div class="wc"><h3>Komposisi jam kerja per unit</h3><div class="s">rata-rata jam per unit per hari (Daily Report Status Unit)</div><svg id="wc4"></svg><div class="lg" id="wlg4"></div></div></div>
+ <h2>Hauling</h2><div class="wg">
+ <div class="wc"><h3>Ritase per owner DT</h3><div class="s">total rit · angka di atas batang = rit per DT per hari</div><div class="lg wlg"></div><svg id="wc5"></svg></div>
+ <div class="wc"><h3>Waktu tempuh per rute</h3><div class="s">rata-rata waktu tempuh dari data ritase (menit) · rute ≥ 20 rit</div><div class="lg wlg"></div><svg id="wc6"></svg></div></div>
+ <h2>Barging &amp; kadar</h2><div class="wg">
+ <div class="wc"><h3>Loading tongkang harian</h3><div class="s">ton per hari</div><div class="lg wlg"></div><svg id="wc7"></svg></div>
+ <div class="wc"><h3>Dome terbentuk per grade</h3><div class="s">tonase per grade · kadar tertimbang tonase (Database Quality and Quantity)</div><svg id="wc8"></svg><div class="scroll" id="wt8"></div></div></div>
+ <h2>Tren &amp; tabel perbandingan</h2><div class="wg">
+ <div class="wc"><h3>Capaian produksi terhadap plan</h3><div class="s">% per minggu (seluruh hari tersedia) · minggu terpilih diberi warna</div><svg id="wc9"></svg></div>
+ <div class="wc"><h3>Tabel perbandingan</h3><div class="s">nilai minggu A, minggu B dan selisih</div><div class="scroll" id="wtbl"></div></div></div>
+</section>
 <section class="sec wrap tabpane" data-tab="produksi" id="produksi">
  <h2>Produksi Ore Harian vs Plan</h2><p class="sub">Candlestick: badan candle = selisih aktual terhadap plan harian (garis putus-putus); hijau di atas plan, merah di bawah plan; garis tebal = produksi aktual. Klik candle untuk memilih tanggal.</p>
  <div class="card"><svg id="chProd" width="100%" height="280" role="img" aria-label="Grafik produksi harian"></svg></div>
@@ -815,7 +861,7 @@ function setTab(t,push){const btns=[...document.querySelectorAll('#tabbar button
  btns.forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===t);b.tabIndex=b.dataset.t===t?0:-1});
  document.querySelectorAll('.tabpane').forEach(sec=>sec.classList.toggle('off',sec.dataset.tab!==t));
  if(push){try{history.replaceState(null,'','#'+t)}catch(e){}}
- if(D&&(t==='produksi')){drawProd();drawHour(D.days[cur]||{});trend();drawRain()}if(D&&t==='barging')drawBarge()}
+ if(D&&(t==='produksi')){drawProd();drawHour(D.days[cur]||{});trend();drawRain()}if(D&&t==='barging')drawBarge();if(D&&t==='mingguan'&&window.wkDraw)wkDraw(D)}
 function initTabs(){const bar=$('tabbar');bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{setTab(b.dataset.t,true);const y=bar.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
  bar.onkeydown=e=>{const bs=[...bar.querySelectorAll('button')];const i=bs.findIndex(b=>b.dataset.t===TAB);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;setTab(bs[j].dataset.t,true);bs[j].focus();e.preventDefault()}};
  const h=location.hash.slice(1);setTab(h||'rencana',false);addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==TAB)setTab(t,false)})}
@@ -855,6 +901,91 @@ new MutationObserver(go).observe(document.body,{childList:true,subtree:true});ad
  setTimeout(show,1500);
  if('serviceWorker' in navigator&&location.protocol!=='file:'&&!/claude|claudeusercontent|anthropic/.test(location.hostname)){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+})();
+</script>
+<script>
+(function(){
+let W=[],T={},D=null,inited=false;const $=id=>document.getElementById(id);
+function wkWeeks(){const out=[];(D.cfg.plan_ore_weekly||[]).forEach((pw,wi)=>{const ds=Object.keys(D.days).sort().filter(k=>{const n=+k.slice(-2);return n>=pw.from&&n<=pw.to});if(!ds.length)return;
+ out.push({no:wi+1,from:pw.from,to:pw.to,pdays:pw.days,partial:ds.length<pw.days,plan_total:pw.total,plan_front:Object.fromEntries(D.cfg.fronts.map((f,i)=>[f,pw.fronts[i]||0])),
+ daily:ds.map(k=>{const x=D.days[k];const own={};(x.dt||[]).forEach(r=>{const o=own[r[1]]=own[r[1]]||[0,0,0];o[0]+=r[2];o[1]+=r[3];o[2]++});
+  return{d:k,ore:Object.values(x.prod||{}).reduce((s,v)=>s+v[0],0),rit:Object.values(x.prod||{}).reduce((s,v)=>s+v[1],0),dt:(x.dt||[]).length,
+  front:Object.fromEntries(Object.entries(x.prod||{}).map(([n,v])=>[n,v[0]])),own,jam:(x.jam||{}).cat||null,flow:Object.fromEntries(Object.entries(x.flow||{}).map(([n,v])=>[n,v[1]])),
+  ct:Object.fromEntries((x.ct||[]).map(r=>[r[0],[r[1],r[2]]])),barge:(x.barge||[]).reduce((s,b)=>s+b[2],0),
+  dome:(D.pit||[]).filter(r=>r[0]===k&&r[3]!=='WASTE').map(r=>[r[3],r[4],r[5],r[6],r[9]])}})})});return out}
+const nf=(v,d=0)=>v==null||isNaN(v)?'–':v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const lbl=w=>`Minggu ${w.no} · ${w.from}–${w.partial?w.daily[w.daily.length-1].d.slice(-2)*1:w.to} Des${w.partial?' (berjalan)':''}`;
+const sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0),avg=(a,f)=>{const v=a.map(f).filter(x=>x!=null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+function M(w,n){const dd=w.daily.slice(0,n||w.daily.length),L=dd.length;const ore=sum(dd,x=>x.ore),plan=w.plan_total*L/w.pdays;
+ const acc=(f)=>{const o={};dd.forEach(x=>Object.entries(f(x)||{}).forEach(([k,v])=>o[k]=(o[k]||0)+v));return o};
+ const front=acc(x=>x.front),flow=acc(x=>x.flow);const own={};dd.forEach(x=>Object.entries(x.own).forEach(([k,v])=>{const o=own[k]=own[k]||{rit:0,ton:0,dtd:0};o.rit+=v[0];o.ton+=v[1];o.dtd+=v[2]}));
+ const js=dd.filter(x=>x.jam);const jam={};js.forEach(x=>Object.entries(x.jam).forEach(([k,v])=>jam[k]=(jam[k]||0)+v/js.length));
+ const pa=avg(js,x=>{const t=Object.values(x.jam).reduce((a,b)=>a+b,0);return (t-(x.jam.BD||0))/t*100}),eu=avg(js,x=>{const t=Object.values(x.jam).reduce((a,b)=>a+b,0);return (x.jam.W||0)/t*100});
+ const ctr={};dd.forEach(x=>Object.entries(x.ct).forEach(([k,v])=>{const o=ctr[k]=ctr[k]||[0,0];o[0]+=v[0];o[1]+=v[0]*v[1]}));const ct={};Object.entries(ctr).forEach(([k,v])=>{if(v[0]>=20)ct[k]=v[1]/v[0]});
+ const dm=dd.flatMap(x=>x.dome);const tl=sum(dm,r=>r[2]>0?r[1]:0);const grade={};dm.forEach(r=>grade[r[0]]=(grade[r[0]]||0)+r[1]);
+ const cts=Object.values(ct);
+ return{L,dd,ore,plan,cap:ore/plan*100,orep:ore/L,rit:sum(dd,x=>x.rit),dt:avg(dd,x=>x.dt),pa,eu,barge:sum(dd,x=>x.barge),hujan:(jam.hujan||0)*js.length,
+  front,flow,own,jam,ct,grade,dome:sum(dm,r=>r[1]),ni:tl?sum(dm,r=>r[2]>0?r[1]*r[2]:0)/tl:null,fe:tl?sum(dm,r=>r[2]>0?r[1]*r[3]:0)/tl:null,sm:tl?sum(dm,r=>r[2]>0?r[1]*r[4]:0)/tl:null,
+  ctavg:cts.length?cts.reduce((a,b)=>a+b,0)/cts.length:null,direct:flow['Front → tongkang (direct barging)']||0,pf:Object.fromEntries(Object.entries(w.plan_front).map(([k,v])=>[k,v*L/w.pdays]))}}
+const K=[['Produksi ore','ore',' t',0,1],['Rata-rata per hari','orep',' t',0,1],['Capaian plan','cap','%',1,1,'pt'],['Ritase DT','rit',' rit',0,1],['DT beroperasi / hari','dt',' unit',0,1],
+ ['PA alat berat','pa','%',1,1,'pt'],['EU alat berat','eu','%',1,1,'pt'],['Loading tongkang','barge',' t',0,1],['Kadar Ni dome','ni','%',2,1,'abs'],['Jam hilang hujan','hujan',' jam',1,-1,'abs']];
+function delta(a,b,dir,mode){if(a==null||b==null)return'<span class="nt">–</span>';const dd=mode?b-a:(a?(b-a)/a*100:0);const good=dd*dir>0;const z=Math.abs(dd)<(mode=='abs'?0.005:0.05);
+ const txt=mode=='pt'?nf(Math.abs(dd),1)+' pt':mode=='abs'?nf(Math.abs(dd),2):nf(Math.abs(dd),1)+'%';return z?'<span class="nt">= sama</span>':`<span class="${good?'u':'dn'}">${dd>0?'▲':'▼'} ${txt}</span>`}
+/* chart helpers */
+const VW=560;
+function axes(svg,H,m,max,fmt,n=4){let s='';for(let i=0;i<=n;i++){const v=max*i/n,y=H-m.b-(H-m.t-m.b)*i/n;s+=`<line x1="${m.l}" x2="${VW-m.r}" y1="${y}" y2="${y}" class="gl"/><text x="${m.l-6}" y="${y+4}" font-size="11" text-anchor="end">${fmt(v)}</text>`}return s}
+function nice(v){const r=v/4,e=Math.pow(10,Math.floor(Math.log10(r||1)));for(const k of[1,1.5,2,2.5,3,4,5,6,8,10])if(k*e>=r)return k*e*4;return 40*e}
+const kf=v=>v>=1000?nf(v/1000,v%1000?1:0)+'k':nf(v);
+function lineChart(id,a,b,key,plan){const H=250,m={l:46,r:12,t:12,b:28};const n=Math.max(a.length,b.length);const mx=nice(Math.max(...a.map(x=>x[key]),...b.map(x=>x[key]),plan||0)*1.1);
+ const X=i=>m.l+(VW-m.l-m.r)*(n==1?.5:i/(n-1)),Y=v=>H-m.b-(H-m.t-m.b)*v/mx;let s=axes(0,H,m,mx,kf);
+ for(let i=0;i<n;i++)s+=`<text x="${X(i)}" y="${H-8}" font-size="11" text-anchor="middle">H${i+1}</text>`;
+ if(plan)s+=`<line x1="${m.l}" x2="${VW-m.r}" y1="${Y(plan)}" y2="${Y(plan)}" class="pl" stroke-dasharray="5 4"/><text x="${VW-m.r}" y="${Y(plan)-5}" font-size="11" text-anchor="end">plan ${kf(plan)}</text>`;
+ [[a,'var(--wA)'],[b,'var(--wB)']].forEach(([d,c])=>{const p=d.map((x,i)=>`${X(i)},${Y(x[key])}`).join(' ');s+=`<polyline points="${p}" fill="none" stroke="${c}" stroke-width="3"/>`+d.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[key])}" r="4.5" fill="${c}"><title>${x.d}: ${nf(x[key])}</title></circle>`).join('')});
+ $(id).setAttribute('viewBox',`0 0 ${VW} ${H}`);$(id).innerHTML=s}
+function groupBars(id,cats,va,vb,opt={}){const H=opt.H||260,m={l:46,r:12,t:16,b:30};const mx=opt.max||nice(Math.max(...va,...vb,...(opt.mark||[0]))*1.12);const bw=(VW-m.l-m.r)/cats.length;const Y=v=>H-m.b-(H-m.t-m.b)*v/mx;
+ let s=axes(0,H,m,mx,opt.fmt||kf);cats.forEach((c,i)=>{const x0=m.l+bw*i,w=bw*.34;
+  [[va[i],'var(--wA)',x0+bw*.14],[vb[i],'var(--wB)',x0+bw*.52]].forEach(([v,col,x])=>{s+=`<rect x="${x}" y="${Y(v)}" width="${w}" height="${Math.max(0,H-m.b-Y(v))}" rx="3" fill="${col}"><title>${c}: ${nf(v,opt.dec||0)}</title></rect>`;
+   if(opt.lab)s+=`<text x="${x+w/2}" y="${Y(v)-4}" class="ink" font-size="10" text-anchor="middle">${opt.lab(v,i,col)}</text>`});
+  if(opt.mark&&opt.mark[i])s+=`<line x1="${x0+bw*.48}" x2="${x0+bw*.9}" y1="${Y(opt.mark[i])}" y2="${Y(opt.mark[i])}" class="mk" stroke-width="3"/>`;
+  s+=`<text x="${x0+bw/2}" y="${H-10}" font-size="11" text-anchor="middle">${c}</text>`});
+ if(opt.hline)opt.hline.forEach(([v,t,c])=>{s+=`<line x1="${m.l}" x2="${VW-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 4"/><text x="${VW-m.r}" y="${Y(v)-5}" style="fill:${c}" font-size="11" text-anchor="end">${t}</text>`});
+ $(id).setAttribute('viewBox',`0 0 ${VW} ${H}`);$(id).innerHTML=s}
+const LG=(e,a,b)=>e.innerHTML=`<span><i class="sw" style="background:var(--wA)"></i>${a}</span><span><i class="sw" style="background:var(--wB)"></i>${b}</span>`;
+function stack100(id,rows,keys,cols,names){const H=46*rows.length+20;let s='';const L=70,R=VW-12;
+ rows.forEach((r,j)=>{const tot=keys.reduce((a,k)=>a+(r.v[k]||0),0);let x=L;const y=10+j*46;s+=`<text x="0" y="${y+20}" style="fill:${r.c}" font-size="12" font-weight="700">${r.n}</text>`;
+  keys.forEach((k,i)=>{const w=(R-L)*(r.v[k]||0)/tot;if(w>0){s+=`<rect x="${x}" y="${y}" width="${w}" height="30" fill="${cols[i]}"><title>${names[i]}: ${nf(r.v[k],2)} jam</title></rect>`;if(w>34)s+=`<text x="${x+w/2}" y="${y+19}" style="fill:#08131d" font-size="11" font-weight="700" text-anchor="middle">${nf(r.v[k],1)}</text>`}x+=w})});
+ $(id).setAttribute('viewBox',`0 0 ${VW} ${H}`);$(id).innerHTML=s}
+function draw(){const a=W[$('wkA').value],b=W[$('wkB').value];const n=$('wkM').value=='eq'?Math.min(a.daily.length,b.daily.length):0;const A=M(a,n),B=M(b,n);const la='Mg '+a.no,lb='Mg '+b.no;
+ $('wkNote').textContent=(n&&a.daily.length!=b.daily.length?`Dibandingkan pada jumlah hari yang sama: hari ke-1 s/d ${n} dari masing-masing minggu. `:'')+([a,b].some(w=>w.partial)?'Minggu berjalan ditandai (berjalan); plan diproporsikan sesuai jumlah hari.':'');
+ $('wkK').innerHTML=K.map(([n,k,u,dc,dir,mode])=>`<div class="k"><div class="l">${n}</div><div class="b">${nf(B[k],dc)}<small>${u}</small></div><div class="a">${nf(A[k],dc)}<small>${u}</small> <span class="nt" style="font-family:inherit">minggu A</span></div><div class="d">${delta(A[k],B[k],dir,mode)}</div></div>`).join('');
+ document.querySelectorAll('#mingguan .wlg').forEach(e=>LG(e,la,lb));
+ lineChart('wc1',A.dd,B.dd,'ore',b.plan_total/b.pdays);
+ const fr=Object.keys(b.plan_front).filter(f=>(A.front[f]||0)+(B.front[f]||0)+b.plan_front[f]>0);
+ groupBars('wc2',fr.map(f=>f.replace('Front ','F')),fr.map(f=>A.front[f]||0),fr.map(f=>B.front[f]||0),{mark:fr.map(f=>B.pf[f])});
+ groupBars('wc3',['PA','EU'],[A.pa,A.eu],[B.pa,B.eu],{max:100,fmt:v=>nf(v)+'%',dec:1,lab:v=>nf(v,1)+'%',hline:[[T.PA*100,'target PA 90%','#4dabf7'],[T.EU*100,'target EU 61%','#a5cd39']]});
+ const jk=['W','SB','BD','hujan','delay','ist','rutin','ELS'],jc=['#3ddc84','#74c0fc','#ff5c5c','#5c7cfa','#ffa94d','#93a9bc','#e599f7','#ffd43b'],jn=['Working','Standby','Breakdown','Hujan','Delay','Istirahat','Rutin','ELS'];
+ stack100('wc4',[{n:la,c:'#4dabf7',v:A.jam},{n:lb,c:'#f07c1b',v:B.jam}],jk,jc,jn);$('wlg4').innerHTML=jn.map((n,i)=>`<span><i class="sw" style="background:${jc[i]}"></i>${n}</span>`).join('');
+ const ow=[...new Set([...Object.keys(A.own),...Object.keys(B.own)])].sort();
+ groupBars('wc5',ow,ow.map(o=>(A.own[o]||{}).rit||0),ow.map(o=>(B.own[o]||{}).rit||0),{lab:(v,i,col)=>{const o=(col.includes('wA')?A:B).own[ow[i]];return o&&o.dtd?nf(o.rit/o.dtd,1):''}});
+ const rt=[...new Set([...Object.keys(A.ct),...Object.keys(B.ct)])].sort((x,y)=>((B.ct[y]||A.ct[y]||0)-(B.ct[x]||A.ct[x]||0))).slice(0,6);
+ groupBars('wc6',rt.map(r=>r.replace('PIT - ','P→').replace(' - ','→')),rt.map(r=>A.ct[r]||0),rt.map(r=>B.ct[r]||0),{fmt:v=>nf(v),dec:1,lab:v=>v?nf(v,0):''});
+ lineChart('wc7',A.dd,B.dd,'barge');
+ const gr=['HGO','MGO','LGO','WAITING'].filter(g=>(A.grade[g]||0)+(B.grade[g]||0)>0);
+ groupBars('wc8',gr,gr.map(g=>A.grade[g]||0),gr.map(g=>B.grade[g]||0),{H:210});
+ const sp=D.spec;$('wt8').innerHTML=`<table><tr><th></th><th>Tonase</th><th>Ni %</th><th>Fe %</th><th>SiO₂/MgO</th></tr>`+[[la,A,'tA'],[lb,B,'tB']].map(([n,w,c])=>`<tr><td class="${c}">${n}</td><td>${nf(w.dome)}</td><td class="${w.ni<sp.ni_min?'dn':'u'}">${nf(w.ni,2)}</td><td>${nf(w.fe,2)}</td><td>${nf(w.sm,2)}</td></tr>`).join('')+'</table>';
+ const caps=W.map(w=>M(w).cap);const H=230,m={l:46,r:12,t:18,b:28},mx=120,bw=(VW-m.l-m.r)/W.length,Y=v=>H-m.b-(H-m.t-m.b)*v/mx;let s=axes(0,H,m,mx,v=>nf(v)+'%',6);
+ s+=`<line x1="${m.l}" x2="${VW-m.r}" y1="${Y(100)}" y2="${Y(100)}" class="pl" stroke-dasharray="5 4"/>`;
+ W.forEach((w,i)=>{const c=w===a?'var(--wA)':w===b?'var(--wB)':'var(--line)';const x=m.l+bw*i+bw*.25;s+=`<rect x="${x}" y="${Y(caps[i])}" width="${bw*.5}" height="${H-m.b-Y(caps[i])}" rx="4" fill="${c}"/><text x="${x+bw*.25}" y="${Y(caps[i])-6}" class="ink" font-size="12" font-weight="700" text-anchor="middle">${nf(caps[i],1)}%</text><text x="${x+bw*.25}" y="${H-10}" font-size="11" text-anchor="middle">Mg ${w.no}${w.partial?'*':''}</text>`});
+ $('wc9').setAttribute('viewBox',`0 0 ${VW} ${H}`);$('wc9').innerHTML=s;
+ const rows=[['Produksi ore (t)','ore',0,1],['Plan (t)','plan',0,0],['Capaian (%)','cap',1,1,'pt'],['Ritase (rit)','rit',0,1],['DT / hari','dt',0,1],['PA (%)','pa',1,1,'pt'],['EU (%)','eu',1,1,'pt'],['Direct barging (t)','direct',0,1],['Loading tongkang (t)','barge',0,1],['Dome terbentuk (t)','dome',0,1],['Ni dome (%)','ni',2,1,'abs'],['Fe dome (%)','fe',2,-1,'abs'],['Waktu tempuh rata-rata (mnt)','ctavg',1,-1,'abs'],['Jam hilang hujan','hujan',1,-1,'abs']];
+ $('wtbl').innerHTML=`<table><tr><th>Parameter</th><th class="tA">${la}</th><th class="tB">${lb}</th><th>Selisih</th></tr>`+rows.map(([n,k,dc,dir,mode])=>`<tr><td>${n}</td><td class="tA">${nf(A[k],dc)}</td><td class="tB">${nf(B[k],dc)}</td><td>${dir?delta(A[k],B[k],dir,mode):'<span class="nt">–</span>'}</td></tr>`).join('')+'</table>';
+ void 'Sumber: timesheet ritase, Daily Report Status Unit, Database Quality and Quantity, Production Schedule. Data diperbarui: '+new Date(D.gen).toLocaleString('id-ID')+'. Prototipe — belum diterapkan ke dashboard.';
+}
+
+window.wkDraw=function(data){if(!data)return;D={spec:data.cfg.spec_barging,cfg:data.cfg,days:data.days,pit:data.pit};
+ if(!inited){W=wkWeeks();T=data.cfg.target;if(!W.length)return;
+  ['wkA','wkB'].forEach((id,j)=>{$(id).innerHTML=W.map((w,i)=>`<option value="${i}">${lbl(w)}</option>`).join('');$(id).value=Math.max(0,W.length-2+j);$(id).onchange=draw});$('wkM').onchange=draw;inited=true}
+ draw()};
 })();
 </script>
 </body>
