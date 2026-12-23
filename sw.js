@@ -1,5 +1,5 @@
 /* Dashboard Lapangan SBP – service worker: offline dengan data terakhir */
-const V = 'sbp-v5';
+const V = 'sbp-v6';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'img/logo_mageta.png', 'img/logo_sbp.png',
   'img/icon-mri-b-192.png', 'img/icon-mri-b-512.png', 'img/icon-mri-b-180.png'];
 const DATA = ['data.json', 'rencana.json'];
@@ -56,6 +56,8 @@ self.addEventListener('fetch', e => {
   const p = url.pathname;
   if (req.mode === 'navigate' || p.endsWith('/') || p.endsWith('index.html')) {
     e.respondWith(networkFirst(req, 'index.html'));
+  } else if (p.endsWith('.webmanifest')) {
+    e.respondWith(networkFirst(req, 'manifest.webmanifest'));
   } else if (p.endsWith('.json') || p.includes('/rencana/')) {
     const key = p.endsWith('data.json') ? 'data.json' : p.endsWith('rencana.json') ? 'rencana.json'
       : 'rencana/' + p.split('/rencana/')[1];
