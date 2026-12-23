@@ -1,6 +1,6 @@
 {
-  "name": "Dashboard Lapangan SBP",
-  "short_name": "Dashboard SBP",
+  "name": "MRI-SBP",
+  "short_name": "MRI-SBP",
   "description": "Evaluasi harian hasil lapangan: produksi, barging, stok, alat & DT, kadar, jam kerja, kalkulator lapangan.",
   "start_url": "./",
   "scope": "./",
@@ -10,7 +10,17 @@
   "theme_color": "#0e2f4d",
   "lang": "id",
   "icons": [
-    {"src": "img/icon-mri-b-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "img/icon-mri-b-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "img/icon-mri-b-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icon-mri-b-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
