@@ -116,6 +116,20 @@ svg text{font-size:11.5px}
 #kesiapan .tg{font-size:11.5px;padding:2px 8px;border-radius:9px;white-space:nowrap}
 #kesiapan .t1{background:rgba(255,92,92,.16);color:var(--down)}#kesiapan .t2{background:rgba(255,169,77,.18);color:var(--amber)}#kesiapan .t3{background:rgba(116,192,252,.18);color:#4dabf7}#kesiapan .t4{background:rgba(147,169,188,.18);color:var(--mut)}
 #kesiapan svg{width:100%;height:auto;display:block}#kesiapan svg text{fill:var(--mut)}#kesiapan svg .gl{stroke:var(--line)}
+#kesiapan tr.krow{cursor:pointer}#kesiapan tr.krow:hover td{background:rgba(127,127,127,.07)}
+#kesiapan .chev{display:inline-block;width:14px;color:var(--mut);transition:transform .2s;font-size:11px}#kesiapan tr.krow.open .chev{transform:rotate(90deg)}
+#kesiapan tr.kdet>td{padding:0 6px 12px;white-space:normal;text-align:left;background:transparent}
+#kesiapan .dwrap{position:sticky;left:0;width:var(--kw,100%);max-width:100%}#kesiapan .kc.kfull{grid-column:1/-1}#kesiapan .dl{white-space:normal}
+#kesiapan .dbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(127,127,127,.05);margin-top:2px}
+#kesiapan .dbox+.dbox{margin-top:8px}
+#kesiapan .dh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:8px}#kesiapan .dh b{color:var(--ink);font-size:13.5px}
+#kesiapan .dsec{margin-top:8px}#kesiapan .dsec .dl{font-size:11.5px;color:var(--mut);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+#kesiapan .chips{display:flex;flex-wrap:wrap;gap:5px}#kesiapan .chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;padding:3px 8px;border-radius:7px;border:1px solid var(--line);white-space:nowrap}
+#kesiapan .c-g{background:rgba(64,192,87,.13);border-color:rgba(64,192,87,.35);color:var(--up)}#kesiapan .c-r{background:rgba(255,92,92,.13);border-color:rgba(255,92,92,.35);color:var(--down)}
+#kesiapan .c-a{background:rgba(255,169,77,.14);border-color:rgba(255,169,77,.4);color:var(--amber)}#kesiapan .c-b{background:rgba(116,192,252,.14);border-color:rgba(116,192,252,.4);color:var(--blue-t,#4dabf7)}#kesiapan .c-m{color:var(--mut)}
+#kesiapan .dwarn{font-size:12px;color:var(--amber);margin-top:6px}#kesiapan .dnote{font-size:12.5px;margin-top:8px;color:var(--ink)}
+#kesiapan .dcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}
+#kesiapan .kc .hx{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}#kesiapan .kc .hx button{font-size:12px;padding:5px 10px;white-space:nowrap}
 #kesiapan .lg{display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap;margin-top:4px}#kesiapan .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 #kesiapan .kempty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
 #kesiapan th.n,#kesiapan td.n{text-align:right}</style>
@@ -506,6 +520,10 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt>Laporan PJO</dt><dd>Diisi PJO owner/vendor melalui formulir sebelum aktivitas; satu laporan per owner per jenis unit per hari</dd>
    <dt>Laporan ganda</dt><dd>Bila PJO mengirim lebih dari sekali untuk owner, jenis unit dan tanggal yang sama, yang dipakai laporan terakhir (cap waktu terbaru); nomor unit yang tertulis dua kali dihitung satu</dd>
    <dt>Terdaftar · Siap</dt><dd>Jumlah unit menurut laporan PJO</dd>
+   <dt>Unit siap (nomor lambung)</dt><dd>Daftar nomor lambung unit siap yang ditulis PJO; diberi tanda ⚠ bila jumlahnya berbeda dengan jumlah unit siap yang dilaporkan</dd>
+   <dt>Detail owner</dt><dd>Ketuk baris owner untuk melihat nomor lambung per jenis unit: siap · breakdown · tanpa operator · servis · standby, P2H, perkiraan siap dan catatan</dd>
+   <dt>Siap tapi tidak bekerja</dt><dd>Unit yang dilaporkan siap pagi tetapi tidak tercatat bekerja pada data harian (DT: timesheet ritase; A2B: jam working &gt; 0); dicocokkan per nomor unit</dd>
+   <dt>Bekerja tapi tidak dilaporkan siap</dt><dd>Unit yang tercatat bekerja pada data harian tetapi tidak ada di daftar unit siap pagi</dd>
    <dt>Kesiapan</dt><dd>Unit siap ÷ unit terdaftar · hijau ≥ 85%, kuning 70–84%, merah &lt; 70%</dd>
    <dt>Unit tidak siap</dt><dd>Breakdown · tanpa operator · servis terjadwal · standby/lainnya, beserta perkiraan siap</dd>
    <dt>Bekerja aktual</dt><dd>DT: unit yang tercatat di timesheet ritase · A2B: unit dengan jam working di Daily Report Status Unit</dd>
@@ -1087,12 +1105,12 @@ function pdate(s){s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)
 function ptime(s){const m=(s||'').match(/(\d{1,2})[:.](\d{2})/);return m?m[1].padStart(2,'0')+'.'+m[2]:''}
 const units=s=>{const seen=new Set();return(s||'').split(/[,;\n]+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>{if(!x||/^(-|tidak ada|nihil|kosong|0)$/i.test(x))return false;const k=x.toUpperCase().replace(/[\s\-]/g,'');if(seen.has(k))return false;seen.add(k);return true})};
 function parse(t){const a=csv(t);if(a.length<2)return[];const H=a[0].map(h=>h.toLowerCase());const ix=k=>H.findIndex(h=>k.some(x=>h.includes(x)));
- const c={ts:ix(['cap waktu','timestamp','stempel']),d:ix(['tanggal']),o:H.findIndex(h=>/owner|vendor/.test(h)&&!/lainnya/.test(h)),ol:H.findIndex(h=>/owner.*lainnya|vendor.*lainnya/.test(h)),p:ix(['nama pjo','pjo']),j:ix(['jenis']),reg:ix(['terdaftar']),rd:H.findIndex(h=>/jumlah.*siap/.test(h)),bd:ix(['breakdown']),op:ix(['tanpa operator']),sv:ix(['servis']),sb:H.findIndex(h=>/standby/.test(h)||(/lainnya/.test(h)&&!/owner|vendor/.test(h))),eta:ix(['perkiraan']),p2:ix(['p2h']),nt:ix(['catatan'])};
+ const c={ts:ix(['cap waktu','timestamp','stempel']),d:ix(['tanggal']),o:H.findIndex(h=>/owner|vendor/.test(h)&&!/lainnya/.test(h)),ol:H.findIndex(h=>/owner.*lainnya|vendor.*lainnya/.test(h)),p:ix(['nama pjo','pjo']),j:ix(['jenis']),reg:ix(['terdaftar']),rd:H.findIndex(h=>/jumlah.*siap/.test(h)),bd:ix(['breakdown']),op:ix(['tanpa operator']),sv:ix(['servis']),sb:H.findIndex(h=>/standby/.test(h)||(/lainnya/.test(h)&&!/owner|vendor/.test(h))),eta:ix(['perkiraan']),p2:ix(['p2h']),rs:H.findIndex(h=>/unit siap.*(nomor|lambung)/.test(h)),nt:ix(['catatan'])};
  if(c.rd<0)c.rd=H.findIndex(h=>/^siap|unit siap/.test(h));
  const g=(r,k)=>c[k]>=0?(r[c[k]]||'').trim():'';const map={};
  a.slice(1).forEach(r=>{const d=pdate(g(r,'d'))||pdate(g(r,'ts'));let o=g(r,'o').toUpperCase().trim();if((!o||/^LAINNYA/.test(o))&&g(r,'ol'))o=g(r,'ol').toUpperCase().trim();const j0=g(r,'j').replace(/\s+/g,' ')||'Lainnya';const j=j0.charAt(0).toUpperCase()+j0.slice(1).toLowerCase();if(!d||!o)return;
   const grp=/dump|dt\b|truck/i.test(j)?'DT':'A2B';const k=d+'|'+o+'|'+j.toLowerCase();
-  const rec={d,o,j,grp,pjo:g(r,'p'),ts:g(r,'ts'),jam:ptime(g(r,'ts')),reg:parseFloat(g(r,'reg'))||0,rd:parseFloat(g(r,'rd'))||0,bd:units(g(r,'bd')),op:units(g(r,'op')),sv:units(g(r,'sv')),sb:units(g(r,'sb')),eta:g(r,'eta'),p2h:g(r,'p2'),nt:g(r,'nt')};
+  const rec={d,o,j,grp,pjo:g(r,'p'),ts:g(r,'ts'),jam:ptime(g(r,'ts')),reg:parseFloat(g(r,'reg'))||0,rd:parseFloat(g(r,'rd'))||0,rs:units(g(r,'rs')),bd:units(g(r,'bd')),op:units(g(r,'op')),sv:units(g(r,'sv')),sb:units(g(r,'sb')),eta:g(r,'eta'),p2h:g(r,'p2'),nt:g(r,'nt')};
   const pv=map[k];if(pv&&tsv(pv.ts)>tsv(rec.ts))return;map[k]=rec});return Object.values(map)}
 function tsv(s){const m=(s||'').match(/(\d{1,4})[\/-](\d{1,2})[\/-](\d{2,4})\D+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?/);if(!m)return 0;let y,mo,d;if(m[1].length===4){y=+m[1];mo=+m[2];d=+m[3]}else{d=+m[1];mo=+m[2];y=+m[3]}return Date.UTC(y,mo-1,d,+m[4],+m[5],+(m[6]||0))}
 function load(force){if(!KSP_CSV||KSP_CSV.indexOf('__')===0){draw();return}
@@ -1101,7 +1119,26 @@ function load(force){if(!KSP_CSV||KSP_CSV.indexOf('__')===0){draw();return}
  .catch(()=>{try{const c=JSON.parse(localStorage.getItem('kspCache')||'null');if(c){rows=parse(c.t);fetchedAt=new Date(c.at);draw(true);return}}catch(e){}rows=[];draw(true)})}
 function actual(d,o,g){if(!DD||!DD.days||!DD.days[d])return null;const x=DD.days[d];
  if(g==='DT')return(x.dt||[]).filter(r=>r[1]===o).length;return(x.a2b||[]).filter(r=>r[1]===o&&r[3]>0).length}
-function agg(list){const o={};list.forEach(r=>{const a=o[r.o]=o[r.o]||{o:r.o,reg:0,rd:0,bd:0,op:0,sv:0,sb:0,jam:'',pjo:r.pjo,p2h:[]};a.reg+=r.reg;a.rd+=r.rd;a.bd+=r.bd.length;a.op+=r.op.length;a.sv+=r.sv.length;a.sb+=r.sb.length;if(!a.jam||r.jam>a.jam)a.jam=r.jam;a.p2h.push(r.p2h)});return o}
+const JC=[[/dump|truck/i,/-DT\b|\bDT\b/i],[/exca/i,/EXCA|EXC\b|\bPC\d/i],[/dozer/i,/DOZ/i],[/breaker/i,/RB\b|BREAK/i],[/compactor|vibro/i,/VIB|COMP/i],[/grader/i,/GDR|GRAD/i]];
+function unum(u){const m=String(u).replace(/\(.*?\)/g,'').match(/(\d+)(?!.*\d)/);return m?String(+m[1]):''}
+function actUnits(d,o,r){if(!DD||!DD.days||!DD.days[d])return null;const x=DD.days[d];let L;
+ if(r.grp==='DT')L=(x.dt||[]).filter(z=>z[1]===o).map(z=>z[0]);else{L=(x.a2b||[]).filter(z=>z[1]===o&&z[3]>0);const jc=JC.find(c=>c[0].test(r.j));L=L.filter(z=>!jc||jc[1].test(z[0])||jc[0].test(z[2]||'')).map(z=>z[0])}
+ if(r.grp==='DT'&&!(x.dt||[]).length)return null;if(r.grp==='A2B'&&!(x.a2b||[]).length)return null;return[...new Set(L)]}
+function chips(L,c){return L.length?'<div class="chips">'+L.map(u=>`<span class="chip ${c}">${esc(u)}</span>`).join('')+'</div>':'<span class="c-m" style="font-size:12px">–</span>'}
+function detail(d,a){return a.recs.map(r=>{const p2=/^ya/i.test(r.p2h)?'c-g':/^belum/i.test(r.p2h)?'c-r':'c-a';
+  let h=`<div class="dbox"><div class="dh"><b>${esc(r.j)}</b><span>PJO: ${esc(r.pjo)||'–'}</span><span>Lapor ${esc(r.jam)||'–'}</span><span>Terdaftar ${nf(r.reg)} · siap ${nf(r.rd)}</span><span class="chip ${p2}" style="font-family:inherit">P2H: ${esc(r.p2h)||'–'}</span></div>`;
+  h+=`<div class="dsec"><div class="dl">Unit siap (${r.rs.length})</div>${r.rs.length?chips(r.rs,'c-g'):'<span class="c-m" style="font-size:12px">Nomor lambung unit siap belum diisi PJO.</span>'}</div>`;
+  if(r.rs.length&&r.rs.length!==r.rd)h+=`<div class="dwarn">⚠ Jumlah siap dilaporkan ${nf(r.rd)} unit, nomor lambung yang tertulis ${nf(r.rs.length)} unit.</div>`;
+  const ns=[['Breakdown',r.bd,'c-r'],['Tanpa operator',r.op,'c-a'],['Servis terjadwal',r.sv,'c-b'],['Standby / lainnya',r.sb,'c-m']].filter(z=>z[1].length);
+  if(ns.length)h+=`<div class="dsec dcmp">${ns.map(z=>`<div><div class="dl">${z[0]} (${z[1].length})</div>${chips(z[1],z[2])}</div>`).join('')}</div>`;
+  if(r.bd.length&&r.eta)h+=`<div class="dnote"><span class="c-m">Perkiraan siap:</span> ${esc(r.eta)}</div>`;
+  const A=actUnits(d,a.o,r);
+  if(A){const an=new Set(A.map(unum)),sn=new Set(r.rs.map(unum));const idle=r.rs.filter(u=>!an.has(unum(u))),extra=A.filter(u=>!sn.has(unum(u)));
+   h+=`<div class="dsec"><div class="dl">Dibanding aktual (data harian 22.00) · bekerja ${A.length} unit</div>`+(r.rs.length?`<div class="dcmp"><div><div class="dl">Siap tapi tidak bekerja (${idle.length})</div>${chips(idle,'c-a')}</div><div><div class="dl">Bekerja tapi tidak dilaporkan siap (${extra.length})</div>${chips(extra,'c-b')}</div></div>`:chips(A,'c-m'))+'</div>'}
+  if(r.nt)h+=`<div class="dnote"><span class="c-m">Catatan:</span> ${esc(r.nt)}</div>`;
+  return h+'</div>'}).join('')}
+const openO=new Set();
+function agg(list){const o={};list.forEach(r=>{const a=o[r.o]=o[r.o]||{o:r.o,reg:0,rd:0,bd:0,op:0,sv:0,sb:0,jam:'',pjo:r.pjo,p2h:[],recs:[]};a.recs.push(r);a.reg+=r.reg;a.rd+=r.rd;a.bd+=r.bd.length;a.op+=r.op.length;a.sv+=r.sv.length;a.sb+=r.sb.length;if(!a.jam||r.jam>a.jam)a.jam=r.jam;a.p2h.push(r.p2h)});return o}
 function draw(offline){const B=$('kspBody');
  if(!KSP_CSV||KSP_CSV.indexOf('__')===0){B.innerHTML='<div class="kempty">Formulir kesiapan unit belum terhubung.</div>';$('kspSt').textContent='';return}
  $('kspSt').textContent=fetchedAt?(offline?'Offline · data tersimpan ':'Diperbarui ')+fetchedAt.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
@@ -1122,9 +1159,9 @@ function draw(offline){const B=$('kspBody');
  <div class="k"><div class="l">PJO sudah lapor</div><div class="v">${rep.filter(o=>exp.includes(o)).length}<small>/${exp.length}</small></div><div class="d ${miss.length?'r':'g'}">${miss.length?'Belum: '+esc(miss.join(', ')):'Semua sudah lapor'}</div></div></div>`;
  const trs=exp.concat(rep.filter(o=>!exp.includes(o))).map(o=>{const a=A[o];if(!a)return`<tr><td>${esc(o)}</td><td class="mut" colspan="6" style="text-align:right;color:var(--down)">belum lapor</td></tr>`;
   const p=a.reg?a.rd/a.reg*100:null;const col=p==null?'var(--line)':p>=85?'var(--up)':p>=70?'var(--amber)':'var(--down)';
-  return`<tr><td><b>${esc(o)}</b><div style="font-size:11.5px;color:var(--mut)">${esc(a.pjo)}</div></td><td class="n">${nf(a.reg)}</td><td class="n">${nf(a.rd)}</td><td class="n">${nf(a.bd)}</td><td class="n">${nf(a.op)}</td><td class="n"><span class="pb"><i style="width:${Math.min(100,p||0)}%;background:${col}"></i></span>${p==null?'–':nf(p)+'%'}</td><td class="n">${esc(a.jam)||'–'}</td></tr>`}).join('');
+  const op=openO.has(o);return`<tr class="krow${op?' open':''}" data-o="${esc(o)}" tabindex="0" aria-expanded="${op}"><td><span class="chev">▶</span><b>${esc(o)}</b><div style="font-size:11.5px;color:var(--mut);padding-left:14px">${esc(a.pjo)}</div></td><td class="n">${nf(a.reg)}</td><td class="n">${nf(a.rd)}</td><td class="n">${nf(a.bd)}</td><td class="n">${nf(a.op)}</td><td class="n"><span class="pb"><i style="width:${Math.min(100,p||0)}%;background:${col}"></i></span>${p==null?'–':nf(p)+'%'}</td><td class="n">${esc(a.jam)||'–'}</td></tr><tr class="kdet"${op?'':' hidden'}><td colspan="7"><div class="dwrap">${detail(d,a)}</div></td></tr>`}).join('');
  const un=[];list.forEach(r=>{r.bd.forEach(u=>un.push([u,'Breakdown','t1',r.eta])) ;r.op.forEach(u=>un.push([u,'Tanpa operator','t2','']));r.sv.forEach(u=>un.push([u,'Servis terjadwal','t3','']));r.sb.forEach(u=>un.push([u,'Standby/lainnya','t4','']))});
- h+=`<div class="kg"><div class="kc"><h3>Kesiapan per owner</h3><div class="s">laporan pagi PJO · jam lapor dari formulir</div><div class="scroll"><table><tr><th>Owner</th><th class="n">Terdaftar</th><th class="n">Siap</th><th class="n">BD</th><th class="n">Tanpa opr.</th><th class="n">Kesiapan</th><th class="n">Jam lapor</th></tr>${trs}</table></div></div>
+ h+=`<div class="kg"><div class="kc kfull"><div class="hx"><div><h3>Kesiapan per owner</h3><div class="s">ketuk baris owner untuk melihat nomor lambung unit siap &amp; tidak siap</div></div><button class="kall" type="button">${rep.every(o=>openO.has(o))&&rep.length?'Tutup semua':'Buka semua'}</button></div><div class="scroll"><table><tr><th>Owner</th><th class="n">Terdaftar</th><th class="n">Siap</th><th class="n">BD</th><th class="n">Tanpa opr.</th><th class="n">Kesiapan</th><th class="n">Jam lapor</th></tr>${trs}</table></div></div>
  <div class="kc"><h3>Unit tidak siap</h3><div class="s">alasan dan perkiraan siap dari PJO</div>${un.length?`<div class="scroll"><table><tr><th style="text-align:left">Unit</th><th style="text-align:left">Alasan</th><th class="n">Perkiraan siap</th></tr>${un.map(u=>`<tr><td>${esc(u[0])}</td><td style="text-align:left"><span class="tg ${u[2]}">${u[1]}</span></td><td class="n">${esc(u[3])||'–'}</td></tr>`).join('')}</table></div>`:'<p class="sub">Tidak ada unit tidak siap yang dilaporkan.</p>'}</div></div>`;
  // siap vs aktual
  const own=rep.filter(o=>A[o]);const act=own.map(o=>{let s=0,any=false;G.forEach(g=>{const v=actual(d,o,g);if(v!=null&&list.some(r=>r.o===o&&r.grp===g)){s+=v;any=true}});return any?s:null});
@@ -1141,7 +1178,10 @@ function draw(offline){const B=$('kspBody');
   return`<tr><td>${esc(o)}</td><td class="n">${n}/${last.length}</td><td class="n">${ps.length?nf(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'–'}</td><td class="n ${df.length?(df.reduce((a,b)=>a+b,0)/df.length<-2?'r':'g'):''}">${df.length?(v=>(v>0?'+':'')+nf(v,1))(df.reduce((a,b)=>a+b,0)/df.length)+' unit':'–'}</td></tr>`}).join('');
  h+=`<div class="kg" style="margin-top:12px"><div class="kc"><h3>Siap pagi vs bekerja aktual</h3><div class="s">${has?'aktual dari Daily Report/timesheet (update harian 22.00)':'aktual tersedia setelah update data harian pukul 22.00'}</div>${sv}<div class="lg"><span><i class="sw" style="background:#4dabf7"></i>Siap pagi (laporan PJO)</span><span><i class="sw" style="background:var(--up)"></i>Bekerja aktual</span><span><i class="sw" style="background:var(--down)"></i>Aktual &lt; 85% laporan</span></div></div>
  <div class="kc"><h3>Rekap kepatuhan &amp; kesiapan</h3><div class="s">${last.length} hari laporan terakhir · selisih = rata-rata (aktual − siap pagi)</div><div class="scroll"><table><tr><th>Owner</th><th class="n">Hari lapor</th><th class="n">Rata kesiapan</th><th class="n">Aktual vs siap</th></tr>${rk}</table></div></div></div>`;
- B.innerHTML=h}
+ B.innerHTML=h;
+ const fit=()=>B.querySelectorAll('.kc.kfull').forEach(c=>c.style.setProperty('--kw',(c.clientWidth-30)+'px'));fit();if(!window.__kspFit){window.__kspFit=1;addEventListener('resize',()=>{const b=$('kspBody');b&&b.querySelectorAll('.kc.kfull').forEach(c=>c.style.setProperty('--kw',(c.clientWidth-30)+'px'))})}
+ B.querySelectorAll('tr.krow').forEach(tr=>{const t=()=>{const o=tr.dataset.o,dt=tr.nextElementSibling,op=!openO.has(o);op?openO.add(o):openO.delete(o);tr.classList.toggle('open',op);tr.setAttribute('aria-expanded',op);dt.hidden=!op};tr.onclick=t;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+ const ka=B.querySelector('.kall');if(ka)ka.onclick=()=>{const all=rep.every(o=>openO.has(o));rep.forEach(o=>all?openO.delete(o):openO.add(o));draw(offline)}}
 document.querySelectorAll('#kesiapan .seg button').forEach(b=>b.onclick=()=>{grp=b.dataset.g;document.querySelectorAll('#kesiapan .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('kspD').onchange=()=>draw();$('kspRf').onclick=()=>load(true);
 window.kspShow=function(data){DD=data||DD;load();clearInterval(timer);timer=setInterval(()=>{if(location.hash==='#kesiapan')load()},300000)};
