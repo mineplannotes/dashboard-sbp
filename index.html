@@ -96,6 +96,29 @@ svg text{font-size:11.5px}
 #mingguan td.tA,#mingguan th.tA{color:var(--wA)}#mingguan td.tB,#mingguan th.tB{color:var(--wB);font-weight:700}
 </style>
 
+<style id="kspcss">
+#kesiapan .kbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:6px 0 12px}
+#kesiapan .kbar label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+#kesiapan .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+#kesiapan .seg button{border:0;background:transparent;color:var(--mut);padding:8px 16px;border-radius:9px;font:inherit;font-size:14px;cursor:pointer}
+#kesiapan .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#kesiapan .kst{font-size:12.5px;color:var(--mut);margin-left:auto;display:flex;align-items:center;gap:8px}
+#kesiapan .kst button{font-size:12.5px;padding:6px 10px}
+#kesiapan .kk{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+#kesiapan .kk .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+#kesiapan .kk .l{font-size:12px;color:var(--mut)}#kesiapan .kk .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;font-weight:700;margin-top:3px}
+#kesiapan .kk .v small{font-size:.5em;color:var(--mut);font-weight:400}#kesiapan .kk .d{font-size:12px;margin-top:3px;color:var(--mut)}
+#kesiapan .g{color:var(--up)}#kesiapan .r{color:var(--down)}#kesiapan .a{color:var(--amber)}
+#kesiapan .kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:12px}
+#kesiapan .kc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+#kesiapan .kc h3{margin:0;font-size:14.5px}#kesiapan .kc .s{font-size:12px;color:var(--mut);margin:2px 0 8px}
+#kesiapan .pb{display:inline-block;width:64px;height:7px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:6px}#kesiapan .pb i{display:block;height:7px;border-radius:4px}
+#kesiapan .tg{font-size:11.5px;padding:2px 8px;border-radius:9px;white-space:nowrap}
+#kesiapan .t1{background:rgba(255,92,92,.16);color:var(--down)}#kesiapan .t2{background:rgba(255,169,77,.18);color:var(--amber)}#kesiapan .t3{background:rgba(116,192,252,.18);color:#4dabf7}#kesiapan .t4{background:rgba(147,169,188,.18);color:var(--mut)}
+#kesiapan svg{width:100%;height:auto;display:block}#kesiapan svg text{fill:var(--mut)}#kesiapan svg .gl{stroke:var(--line)}
+#kesiapan .lg{display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap;margin-top:4px}#kesiapan .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+#kesiapan .kempty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut);text-align:center}
+#kesiapan th.n,#kesiapan td.n{text-align:right}</style>
 </head>
 <body>
 <div id="splash" hidden aria-hidden="true"><img class="sp-mark" src="img/splash-mark.png" alt=""><img class="sp-text" src="img/splash-text.png" alt=""><div class="sp-app">MRI-SBP</div><div class="sp-sub">Dashboard Lapangan · Puusuli, Konawe Utara</div><div class="sp-bar"><i></i></div><div class="sp-foot">Mine Plan Engineering</div></div>
@@ -148,7 +171,7 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 .bgd summary{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;cursor:pointer;list-style:none;min-height:28px}.bgd summary::-webkit-details-marker{display:none}.bgd .chev{display:inline-block;transition:transform .15s;color:var(--mut)}.bgd[open] .chev{transform:rotate(90deg)}
 </style>
 <nav class="tabbar" aria-label="Bagian dashboard"><div class="wrap" role="tablist" id="tabbar">
- <button role="tab" data-t="rencana">Rencana</button><button role="tab" data-t="mingguan">Mingguan</button><button role="tab" data-t="produksi">Produksi</button><button role="tab" data-t="barging">Barging</button><button role="tab" data-t="stok">Stok</button><button role="tab" data-t="alat">Alat &amp; DT</button><button role="tab" data-t="solar">Solar</button><button role="tab" data-t="kadar">Kadar</button><button role="tab" data-t="jam">Jam Kerja</button><button role="tab" data-t="kalk">Kalkulator</button><button role="tab" data-t="parameter">Parameter</button>
+ <button role="tab" data-t="rencana">Rencana</button><button role="tab" data-t="kesiapan">Kesiapan</button><button role="tab" data-t="mingguan">Mingguan</button><button role="tab" data-t="produksi">Produksi</button><button role="tab" data-t="barging">Barging</button><button role="tab" data-t="stok">Stok</button><button role="tab" data-t="alat">Alat &amp; DT</button><button role="tab" data-t="solar">Solar</button><button role="tab" data-t="kadar">Kadar</button><button role="tab" data-t="jam">Jam Kerja</button><button role="tab" data-t="kalk">Kalkulator</button><button role="tab" data-t="parameter">Parameter</button>
 </div></nav>
 
 <style>.rh-al{border-left:5px solid var(--red);background:var(--ld4)}.rh-al p{margin:4px 0;font-size:13.5px}
@@ -164,6 +187,15 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
   <p class="sub" style="margin-top:8px">Ketuk peta untuk tampilan penuh.</p></div>
 </section>
 
+<section class="sec wrap tabpane" data-tab="kesiapan" id="kesiapan">
+ <h2>Kesiapan Unit Pagi</h2><p class="sub">Laporan PJO owner/vendor sebelum aktivitas, langsung dari formulir (tampil seketika saat laporan masuk). Pembandingan dengan aktual mengikuti update data harian.</p>
+ <div class="kbar">
+  <label><span>Tanggal laporan</span><select id="kspD"></select></label>
+  <div class="seg" role="group" aria-label="Kelompok unit"><button data-g="all" aria-pressed="true">Semua</button><button data-g="A2B" aria-pressed="false">A2B</button><button data-g="DT" aria-pressed="false">DT</button></div>
+  <div class="kst"><span id="kspSt"></span><button id="kspRf" type="button">Muat ulang</button></div>
+ </div>
+ <div id="kspBody"></div>
+</section>
 <section class="sec wrap tabpane" data-tab="mingguan" id="mingguan">
  <h2>Ringkasan Mingguan</h2><p class="sub">Perbandingan kinerja antar minggu. Pilih minggu pembanding (A) dan minggu yang dievaluasi (B). Periode minggu mengikuti Production Schedule.</p>
  <div class="wpick"><label><span><i class="sw" style="background:var(--wA)"></i>Minggu A (pembanding)</span><select id="wkA"></select></label><div class="vs">vs</div>
@@ -470,6 +502,15 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt>Tonase dome</dt><dd>Increment × ton/increment × SF</dd>
    <dt>Blending</dt><dd>Rata-rata kadar tertimbang tonase</dd>
   </dl></div>
+  <div class="card"><h3 style="margin-bottom:10px">Kesiapan unit pagi</h3><dl>
+   <dt>Laporan PJO</dt><dd>Diisi PJO owner/vendor melalui formulir sebelum aktivitas; satu laporan per owner per jenis unit per hari (laporan terakhir yang dipakai)</dd>
+   <dt>Terdaftar · Siap</dt><dd>Jumlah unit menurut laporan PJO</dd>
+   <dt>Kesiapan</dt><dd>Unit siap ÷ unit terdaftar · hijau ≥ 85%, kuning 70–84%, merah &lt; 70%</dd>
+   <dt>Unit tidak siap</dt><dd>Breakdown · tanpa operator · servis terjadwal · standby/lainnya, beserta perkiraan siap</dd>
+   <dt>Bekerja aktual</dt><dd>DT: unit yang tercatat di timesheet ritase · A2B: unit dengan jam working di Daily Report Status Unit</dd>
+   <dt>Aktual vs siap</dt><dd>Selisih unit bekerja aktual terhadap unit siap pagi; merah bila aktual &lt; 85% laporan</dd>
+   <dt>A2B · DT</dt><dd>A2B = alat berat (excavator, dozer, rock breaker, compactor) · DT = dump truck</dd>
+  </dl></div>
   <div class="card"><h3 style="margin-bottom:10px">Ringkasan mingguan</h3><dl>
    <dt>Minggu</dt><dd>Periode minggu sesuai plan mingguan Production Schedule (Mg 1 = 1–6, Mg 2 = 7–13, dst.)</dd>
    <dt>Minggu A · B</dt><dd>A = minggu pembanding (biru) · B = minggu yang dievaluasi (oranye); selisih = B dibanding A</dd>
@@ -499,7 +540,7 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
 </section>
 
 <footer class="sec wrap" style="color:var(--mut);font-size:13px">
- <p>Sumber data: Timesheet Evaluasi Unit, Daily Report Status Unit, Database Quality and Quantity, Laporan Rencana Harian MPE, Plan Shipment HO, topo survey fleet, dan Production Schedule. Diperbarui otomatis setiap hari pukul 17.00 WITA.</p><p>Mine Plan Engineering · PT Mageta Resources Indonesia · PT Sumber Bumi Putera</p>
+ <p>Sumber data: Timesheet Evaluasi Unit, Daily Report Status Unit, Database Quality and Quantity, Laporan Rencana Harian MPE, Plan Shipment HO, topo survey fleet, dan Production Schedule. Data lapangan diperbarui otomatis setiap hari pukul 22.00 WITA; laporan kesiapan unit PJO tampil seketika.</p><p>Mine Plan Engineering · PT Mageta Resources Indonesia · PT Sumber Bumi Putera</p>
  <p id="gen"></p>
 </footer>
 <div class="tip" id="tip"></div>
@@ -905,7 +946,7 @@ function setTab(t,push){const btns=[...document.querySelectorAll('#tabbar button
  btns.forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===t);b.tabIndex=b.dataset.t===t?0:-1});
  document.querySelectorAll('.tabpane').forEach(sec=>sec.classList.toggle('off',sec.dataset.tab!==t));
  if(push){try{history.replaceState(null,'','#'+t)}catch(e){}}
- if(D&&(t==='produksi')){drawProd();drawHour(D.days[cur]||{});trend();drawRain()}if(D&&t==='barging')drawBarge();if(D&&t==='mingguan'&&window.wkDraw)wkDraw(D)}
+ if(D&&(t==='produksi')){drawProd();drawHour(D.days[cur]||{});trend();drawRain()}if(D&&t==='barging')drawBarge();if(D&&t==='mingguan'&&window.wkDraw)wkDraw(D);if(t==='kesiapan'&&window.kspShow)kspShow(D)}
 function initTabs(){const bar=$('tabbar');bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{setTab(b.dataset.t,true);const y=bar.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})});
  bar.onkeydown=e=>{const bs=[...bar.querySelectorAll('button')];const i=bs.findIndex(b=>b.dataset.t===TAB);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;setTab(bs[j].dataset.t,true);bs[j].focus();e.preventDefault()}};
  const h=location.hash.slice(1);setTab(h||'rencana',false);addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==TAB)setTab(t,false)})}
@@ -1030,6 +1071,79 @@ window.wkDraw=function(data){if(!data)return;D={spec:data.cfg.spec_barging,cfg:d
  if(!inited){W=wkWeeks();T=data.cfg.target;if(!W.length)return;
   ['wkA','wkB'].forEach((id,j)=>{$(id).innerHTML=W.map((w,i)=>`<option value="${i}">${lbl(w)}</option>`).join('');$(id).value=Math.max(0,W.length-2+j);$(id).onchange=draw});$('wkM').onchange=draw;inited=true}
  draw()};
+})();
+</script>
+<script>
+(function(){
+const KSP_CSV='__KSP_CSV__';
+const OWN={DT:['DMJ','IMI','KJI','PKP'],A2B:['AMJ','AMR','CCMS','DUA','GSS','JTS','PKP','RNP','SBP']};
+const $=id=>document.getElementById(id);let rows=[],grp='all',DD=null,timer=null,fetchedAt=null;
+const nf=(v,d=0)=>v==null||isNaN(v)?'–':v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function csv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
+function pdate(s){s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+ m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m){let a=+m[1],b=+m[2];let d=a,mo=b;if(b>12){d=b;mo=a}return`${m[3]}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}return null}
+function ptime(s){const m=(s||'').match(/(\d{1,2})[:.](\d{2})/);return m?m[1].padStart(2,'0')+'.'+m[2]:''}
+const units=s=>(s||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);
+function parse(t){const a=csv(t);if(a.length<2)return[];const H=a[0].map(h=>h.toLowerCase());const ix=k=>H.findIndex(h=>k.some(x=>h.includes(x)));
+ const c={ts:ix(['timestamp','stempel']),d:ix(['tanggal']),o:ix(['owner','vendor']),p:ix(['nama pjo','pjo']),j:ix(['jenis']),reg:ix(['terdaftar']),rd:H.findIndex(h=>/jumlah.*siap/.test(h)),bd:ix(['breakdown']),op:ix(['tanpa operator']),sv:ix(['servis']),sb:ix(['standby','lainnya']),eta:ix(['perkiraan']),p2:ix(['p2h']),nt:ix(['catatan'])};
+ if(c.rd<0)c.rd=H.findIndex(h=>/^siap|unit siap/.test(h));
+ const g=(r,k)=>c[k]>=0?(r[c[k]]||'').trim():'';const map={};
+ a.slice(1).forEach(r=>{const d=pdate(g(r,'d'))||pdate(g(r,'ts'));const o=g(r,'o').toUpperCase();const j=g(r,'j')||'Lainnya';if(!d||!o)return;
+  const grp=/dump|dt\b|truck/i.test(j)?'DT':'A2B';const k=d+'|'+o+'|'+j;
+  const rec={d,o,j,grp,pjo:g(r,'p'),ts:g(r,'ts'),jam:ptime(g(r,'ts')),reg:parseFloat(g(r,'reg'))||0,rd:parseFloat(g(r,'rd'))||0,bd:units(g(r,'bd')),op:units(g(r,'op')),sv:units(g(r,'sv')),sb:units(g(r,'sb')),eta:g(r,'eta'),p2h:g(r,'p2'),nt:g(r,'nt')};
+  map[k]=rec});return Object.values(map)}
+function load(force){if(!KSP_CSV||KSP_CSV.indexOf('__')===0){draw();return}
+ $('kspSt').textContent='Memuat…';
+ fetch(KSP_CSV+(KSP_CSV.includes('?')?'&':'?')+'_='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{rows=parse(t);fetchedAt=new Date();try{localStorage.setItem('kspCache',JSON.stringify({t,at:+fetchedAt}))}catch(e){}draw()})
+ .catch(()=>{try{const c=JSON.parse(localStorage.getItem('kspCache')||'null');if(c){rows=parse(c.t);fetchedAt=new Date(c.at);draw(true);return}}catch(e){}rows=[];draw(true)})}
+function actual(d,o,g){if(!DD||!DD.days||!DD.days[d])return null;const x=DD.days[d];
+ if(g==='DT')return(x.dt||[]).filter(r=>r[1]===o).length;return(x.a2b||[]).filter(r=>r[1]===o&&r[3]>0).length}
+function agg(list){const o={};list.forEach(r=>{const a=o[r.o]=o[r.o]||{o:r.o,reg:0,rd:0,bd:0,op:0,sv:0,sb:0,jam:'',pjo:r.pjo,p2h:[]};a.reg+=r.reg;a.rd+=r.rd;a.bd+=r.bd.length;a.op+=r.op.length;a.sv+=r.sv.length;a.sb+=r.sb.length;if(!a.jam||r.jam>a.jam)a.jam=r.jam;a.p2h.push(r.p2h)});return o}
+function draw(offline){const B=$('kspBody');
+ if(!KSP_CSV||KSP_CSV.indexOf('__')===0){B.innerHTML='<div class="kempty">Formulir kesiapan unit belum terhubung.</div>';$('kspSt').textContent='';return}
+ $('kspSt').textContent=fetchedAt?(offline?'Offline · data tersimpan ':'Diperbarui ')+fetchedAt.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
+ const dates=[...new Set(rows.map(r=>r.d))].sort().reverse();const sel=$('kspD');const cur=sel.value;
+ sel.innerHTML=dates.map(d=>`<option value="${d}">${new Date(d+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'})}</option>`).join('');
+ if(cur&&dates.includes(cur))sel.value=cur;
+ if(!dates.length){B.innerHTML='<div class="kempty">Belum ada laporan PJO yang masuk.</div>';return}
+ const d=sel.value,G=grp==='all'?['A2B','DT']:[grp];
+ const list=rows.filter(r=>r.d===d&&G.includes(r.grp));const A=agg(list);
+ const exp=[...new Set(G.flatMap(g=>OWN[g]))];const rep=Object.keys(A);const miss=exp.filter(o=>!rep.includes(o));
+ const T=Object.values(A).reduce((s,a)=>({reg:s.reg+a.reg,rd:s.rd+a.rd,bd:s.bd+a.bd,op:s.op+a.op,sv:s.sv+a.sv}),{reg:0,rd:0,bd:0,op:0,sv:0});
+ const lbl=grp==='DT'?'DT':grp==='A2B'?'Unit A2B':'Unit';
+ let h=`<div class="kk">
+ <div class="k"><div class="l">${lbl} terdaftar</div><div class="v">${nf(T.reg)}<small> unit</small></div><div class="d">${rep.length} owner melapor</div></div>
+ <div class="k"><div class="l">${lbl} siap pagi</div><div class="v g">${nf(T.rd)}<small> unit</small></div><div class="d ${T.reg&&T.rd/T.reg>=.85?'g':'a'}">${T.reg?nf(T.rd/T.reg*100,1)+'% kesiapan':'–'}</div></div>
+ <div class="k"><div class="l">Breakdown</div><div class="v r">${nf(T.bd)}<small> unit</small></div><div class="d">menurut laporan PJO</div></div>
+ <div class="k"><div class="l">Tanpa operator</div><div class="v a">${nf(T.op)}<small> unit</small></div><div class="d">servis terjadwal ${nf(T.sv)}</div></div>
+ <div class="k"><div class="l">PJO sudah lapor</div><div class="v">${rep.filter(o=>exp.includes(o)).length}<small>/${exp.length}</small></div><div class="d ${miss.length?'r':'g'}">${miss.length?'Belum: '+esc(miss.join(', ')):'Semua sudah lapor'}</div></div></div>`;
+ const trs=exp.concat(rep.filter(o=>!exp.includes(o))).map(o=>{const a=A[o];if(!a)return`<tr><td>${esc(o)}</td><td class="mut" colspan="6" style="text-align:right;color:var(--down)">belum lapor</td></tr>`;
+  const p=a.reg?a.rd/a.reg*100:null;const col=p==null?'var(--line)':p>=85?'var(--up)':p>=70?'var(--amber)':'var(--down)';
+  return`<tr><td><b>${esc(o)}</b><div style="font-size:11.5px;color:var(--mut)">${esc(a.pjo)}</div></td><td class="n">${nf(a.reg)}</td><td class="n">${nf(a.rd)}</td><td class="n">${nf(a.bd)}</td><td class="n">${nf(a.op)}</td><td class="n"><span class="pb"><i style="width:${Math.min(100,p||0)}%;background:${col}"></i></span>${p==null?'–':nf(p)+'%'}</td><td class="n">${esc(a.jam)||'–'}</td></tr>`}).join('');
+ const un=[];list.forEach(r=>{r.bd.forEach(u=>un.push([u,'Breakdown','t1',r.eta])) ;r.op.forEach(u=>un.push([u,'Tanpa operator','t2','']));r.sv.forEach(u=>un.push([u,'Servis terjadwal','t3','']));r.sb.forEach(u=>un.push([u,'Standby/lainnya','t4','']))});
+ h+=`<div class="kg"><div class="kc"><h3>Kesiapan per owner</h3><div class="s">laporan pagi PJO · jam lapor dari formulir</div><div class="scroll"><table><tr><th>Owner</th><th class="n">Terdaftar</th><th class="n">Siap</th><th class="n">BD</th><th class="n">Tanpa opr.</th><th class="n">Kesiapan</th><th class="n">Jam lapor</th></tr>${trs}</table></div></div>
+ <div class="kc"><h3>Unit tidak siap</h3><div class="s">alasan dan perkiraan siap dari PJO</div>${un.length?`<div class="scroll"><table><tr><th style="text-align:left">Unit</th><th style="text-align:left">Alasan</th><th class="n">Perkiraan siap</th></tr>${un.map(u=>`<tr><td>${esc(u[0])}</td><td style="text-align:left"><span class="tg ${u[2]}">${u[1]}</span></td><td class="n">${esc(u[3])||'–'}</td></tr>`).join('')}</table></div>`:'<p class="sub">Tidak ada unit tidak siap yang dilaporkan.</p>'}</div></div>`;
+ // siap vs aktual
+ const own=rep.filter(o=>A[o]);const act=own.map(o=>{let s=0,any=false;G.forEach(g=>{const v=actual(d,o,g);if(v!=null&&list.some(r=>r.o===o&&r.grp===g)){s+=v;any=true}});return any?s:null});
+ const has=act.some(v=>v!=null);let sv='';
+ if(own.length){const H=220,m={l:40,r:10,t:14,b:30},W=560,mx=Math.max(1,...own.map(o=>A[o].rd),...act.map(v=>v||0))*1.15,bw=(W-m.l-m.r)/own.length,Y=v=>H-m.b-(H-m.t-m.b)*v/mx;
+  sv=`<svg viewBox="0 0 ${W} ${H}">`+[0,.5,1].map(f=>`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(mx*f/1.15)}" y2="${Y(mx*f/1.15)}"/><text x="${m.l-6}" y="${Y(mx*f/1.15)+4}" font-size="11" text-anchor="end">${nf(mx*f/1.15)}</text>`).join('')+
+  own.map((o,i)=>{const x=m.l+bw*i,w=bw*.3,r=A[o].rd,a=act[i];const bad=a!=null&&a<r*.85;
+   return`<rect x="${x+bw*.17}" y="${Y(r)}" width="${w}" height="${H-m.b-Y(r)}" rx="3" fill="#4dabf7"><title>${o} siap pagi: ${r}</title></rect><text class="v" x="${x+bw*.17+w/2}" y="${Y(r)-4}" font-size="10.5" text-anchor="middle">${nf(r)}</text>`+
+   (a!=null?`<rect x="${x+bw*.53}" y="${Y(a)}" width="${w}" height="${H-m.b-Y(a)}" rx="3" fill="${bad?'var(--down)':'var(--up)'}"><title>${o} bekerja aktual: ${a}</title></rect><text x="${x+bw*.53+w/2}" y="${Y(a)-4}" font-size="10.5" text-anchor="middle">${nf(a)}</text>`:'')+
+   `<text x="${x+bw/2}" y="${H-10}" font-size="11" text-anchor="middle">${esc(o)}</text>`}).join('')+'</svg>'}
+ // rekap 7 hari
+ const last=dates.slice(0,7);const rk=exp.map(o=>{let n=0,ps=[],df=[];last.forEach(dd=>{const L=rows.filter(r=>r.d===dd&&r.o===o&&G.includes(r.grp));if(!L.length)return;n++;const reg=L.reduce((s,r)=>s+r.reg,0),rd=L.reduce((s,r)=>s+r.rd,0);if(reg)ps.push(rd/reg*100);
+  let a=0,any=false;G.forEach(g=>{if(L.some(r=>r.grp===g)){const v=actual(dd,o,g);if(v!=null){a+=v;any=true}}});if(any)df.push(a-rd)});
+  return`<tr><td>${esc(o)}</td><td class="n">${n}/${last.length}</td><td class="n">${ps.length?nf(ps.reduce((a,b)=>a+b,0)/ps.length)+'%':'–'}</td><td class="n ${df.length?(df.reduce((a,b)=>a+b,0)/df.length<-2?'r':'g'):''}">${df.length?(v=>(v>0?'+':'')+nf(v,1))(df.reduce((a,b)=>a+b,0)/df.length)+' unit':'–'}</td></tr>`}).join('');
+ h+=`<div class="kg" style="margin-top:12px"><div class="kc"><h3>Siap pagi vs bekerja aktual</h3><div class="s">${has?'aktual dari Daily Report/timesheet (update harian 22.00)':'aktual tersedia setelah update data harian pukul 22.00'}</div>${sv}<div class="lg"><span><i class="sw" style="background:#4dabf7"></i>Siap pagi (laporan PJO)</span><span><i class="sw" style="background:var(--up)"></i>Bekerja aktual</span><span><i class="sw" style="background:var(--down)"></i>Aktual &lt; 85% laporan</span></div></div>
+ <div class="kc"><h3>Rekap kepatuhan &amp; kesiapan</h3><div class="s">${last.length} hari laporan terakhir · selisih = rata-rata (aktual − siap pagi)</div><div class="scroll"><table><tr><th>Owner</th><th class="n">Hari lapor</th><th class="n">Rata kesiapan</th><th class="n">Aktual vs siap</th></tr>${rk}</table></div></div></div>`;
+ B.innerHTML=h}
+document.querySelectorAll('#kesiapan .seg button').forEach(b=>b.onclick=()=>{grp=b.dataset.g;document.querySelectorAll('#kesiapan .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('kspD').onchange=()=>draw();$('kspRf').onclick=()=>load(true);
+window.kspShow=function(data){DD=data||DD;load();clearInterval(timer);timer=setInterval(()=>{if(location.hash==='#kesiapan')load()},300000)};
+addEventListener('online',()=>{if(location.hash==='#kesiapan')load()});
 })();
 </script>
 </body>
