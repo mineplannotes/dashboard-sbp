@@ -127,6 +127,7 @@ svg text{font-size:11.5px}
 #kesiapan .chips{display:flex;flex-wrap:wrap;gap:5px}#kesiapan .chip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;padding:3px 8px;border-radius:7px;border:1px solid var(--line);white-space:nowrap}
 #kesiapan .c-g{background:rgba(64,192,87,.13);border-color:rgba(64,192,87,.35);color:var(--up)}#kesiapan .c-r{background:rgba(255,92,92,.13);border-color:rgba(255,92,92,.35);color:var(--down)}
 #kesiapan .c-a{background:rgba(255,169,77,.14);border-color:rgba(255,169,77,.4);color:var(--amber)}#kesiapan .c-b{background:rgba(116,192,252,.14);border-color:rgba(116,192,252,.4);color:var(--blue-t,#4dabf7)}#kesiapan .c-m{color:var(--mut)}
+#kesiapan .knote{font-size:12.5px;padding:9px 12px;border-radius:10px;margin-bottom:12px;border:1px solid var(--line);background:rgba(116,192,252,.1);color:var(--ink)}#kesiapan .knote.r{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.35)}
 #kesiapan .kl{display:flex;gap:8px;align-items:baseline;margin:3px 0;font-size:12.5px;line-height:1.35}#kesiapan .kl .chip{flex:0 0 auto}#kesiapan .miss{color:var(--down);font-size:12px;font-weight:600}
 #kesiapan .dwarn{font-size:12px;color:var(--amber);margin-top:6px}#kesiapan .dnote{font-size:12.5px;margin-top:8px;color:var(--ink)}
 #kesiapan .dcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px}
@@ -522,6 +523,7 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt>Laporan ganda</dt><dd>Bila PJO mengirim lebih dari sekali untuk owner, jenis unit dan tanggal yang sama, yang dipakai laporan terakhir (cap waktu terbaru); nomor unit yang tertulis dua kali dihitung satu</dd>
    <dt>Terdaftar · Siap</dt><dd>Jumlah unit menurut laporan PJO</dd>
    <dt>Format formulir</dt><dd>PJO memilih owner, lalu memberi SATU status untuk setiap unit dari Master Unit (Siap · Breakdown · Tanpa operator · Servis · Standby); unit terdaftar = jumlah unit di tabel, unit siap = jumlah berstatus Siap. Owner di luar daftar memakai isian manual</dd>
+   <dt>Tanggal kesiapan</dt><dd>Saat dibuka, tab Kesiapan menampilkan laporan PJO terbaru (pagi ini). Bila tanggal di bagian atas diganti, Kesiapan ikut pindah; bila tanggal Kesiapan diganti dan data lapangannya sudah ada, tanggal di atas ikut pindah. Data aktual hari ini tersedia setelah update 22.00 WITA</dd>
    <dt>Keterangan unit</dt><dd>PJO menulis keterangan untuk unit breakdown (penyebab &amp; perkiraan siap), servis, dan standby/tanpa operator dengan format "nomor unit – keterangan", dipisah titik koma; aplikasi memasangkannya ke unit menurut nomor lambung. Unit tidak siap tanpa keterangan ditandai merah "keterangan belum diisi"</dd>
    <dt>Master Unit</dt><dd>Daftar nomor lambung per owner &amp; jenis unit di sheet "Master Unit"; unit keluar/masuk diubah di sheet itu lalu formulir disusun ulang</dd>
    <dt>Unit siap (nomor lambung)</dt><dd>Daftar nomor lambung unit siap yang ditulis PJO; diberi tanda ⚠ bila jumlahnya berbeda dengan jumlah unit siap yang dilaporkan</dd>
@@ -981,8 +983,9 @@ function boot(data){D=data;days=Object.keys(D.days).sort();const wa=days.filter(
  try{const s=localStorage.getItem('dashOwn');if(s&&owners.includes(s))own=s}catch(e){}$('own').value=own;
  const t=T();document.querySelectorAll('.tPA').forEach(e=>e.textContent=pc(t.PA));document.querySelectorAll('.tMA').forEach(e=>e.textContent=pc(t.MA));document.querySelectorAll('.tUA').forEach(e=>e.textContent=pc(t.UA));document.querySelectorAll('.tEU').forEach(e=>e.textContent=pc(t.EU));document.querySelectorAll('.tJam').forEach(e=>e.textContent=t.jam_tersedia);document.querySelectorAll('.tNi').forEach(e=>e.textContent=f2(t.ni_min));
  const thL=()=>{$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Tema terang':'Tema gelap'};thL();$('theme').onclick=()=>{const r=document.documentElement;const n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('dashTheme',n)}catch(e){}thL();setTimeout(()=>{drawProd();drawBarge();drawRain()},50)};
- $('day').onchange=e=>{cur=e.target.value;sync()};$('own').onchange=e=>{own=e.target.value;sync()};
- $('prev').onclick=()=>{const i=days.indexOf(cur);if(i>0){cur=days[i-1];sync()}};$('next').onclick=()=>{const i=days.indexOf(cur);if(i<days.length-1){cur=days[i+1];sync()}};
+ const userDay=()=>dispatchEvent(new CustomEvent('daychange',{detail:cur}));window.dashDays=()=>days;window.dashSetDay=d=>{if(days.includes(d)&&d!==cur){cur=d;sync()}};
+ $('day').onchange=e=>{cur=e.target.value;sync();userDay()};$('own').onchange=e=>{own=e.target.value;sync()};
+ $('prev').onclick=()=>{const i=days.indexOf(cur);if(i>0){cur=days[i-1];sync();userDay()}};$('next').onclick=()=>{const i=days.indexOf(cur);if(i<days.length-1){cur=days[i+1];sync();userDay()}};
  addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.closest('#tabbar'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
  const ro=new ResizeObserver(()=>{drawProd();drawHour(D.days[cur]||{});trend()});ro.observe($('chProd'));
  sync()}
@@ -1154,21 +1157,23 @@ function detail(d,a){return a.recs.map(r=>{const p2=/^ya/i.test(r.p2h)?'c-g':/^b
    h+=`<div class="dsec"><div class="dl">Dibanding aktual (data harian 22.00) · bekerja ${A.length} unit</div>`+(r.rs.length?`<div class="dcmp"><div><div class="dl">Siap tapi tidak bekerja (${idle.length})</div>${chips(idle,'c-a')}</div><div><div class="dl">Bekerja tapi tidak dilaporkan siap (${extra.length})</div>${chips(extra,'c-b')}</div></div>`:chips(A,'c-m'))+'</div>'}
   if(r.nt)h+=`<div class="dnote"><span class="c-m">Catatan:</span> ${esc(r.nt)}</div>`;
   return h+'</div>'}).join('')}
-const openO=new Set();
+const openO=new Set();let KT=null;
 function agg(list){const o={};list.forEach(r=>{const a=o[r.o]=o[r.o]||{o:r.o,reg:0,rd:0,bd:0,op:0,sv:0,sb:0,jam:'',pjo:r.pjo,p2h:[],recs:[]};a.recs.push(r);a.reg+=r.reg;a.rd+=r.rd;a.bd+=r.bd.length;a.op+=r.op.length;a.sv+=r.sv.length;a.sb+=r.sb.length;if(!a.jam||r.jam>a.jam)a.jam=r.jam;a.p2h.push(r.p2h)});return o}
 function draw(offline){const B=$('kspBody');
  if(!KSP_CSV||KSP_CSV.indexOf('__')===0){B.innerHTML='<div class="kempty">Formulir kesiapan unit belum terhubung.</div>';$('kspSt').textContent='';return}
  $('kspSt').textContent=fetchedAt?(offline?'Offline · data tersimpan ':'Diperbarui ')+fetchedAt.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
- const dates=[...new Set(rows.map(r=>r.d))].sort().reverse();const sel=$('kspD');const cur=sel.value;
+ const dates=[...new Set(rows.map(r=>r.d))];if(KT&&!dates.includes(KT))dates.push(KT);dates.sort().reverse();const sel=$('kspD');const cur=KT||sel.value;
  sel.innerHTML=dates.map(d=>`<option value="${d}">${new Date(d+'T00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'})}</option>`).join('');
  if(cur&&dates.includes(cur))sel.value=cur;
  if(!dates.length){B.innerHTML='<div class="kempty">Belum ada laporan PJO yang masuk.</div>';return}
  const d=sel.value,G=grp==='all'?['A2B','DT']:[grp];
  const list=rows.filter(r=>r.d===d&&G.includes(r.grp));const A=agg(list);
+ const FD=window.dashDays?window.dashDays():[];const anyRep=rows.some(r=>r.d===d);
+ const note=!anyRep?'<div class="knote r">Belum ada laporan PJO untuk tanggal ini.</div>':!FD.includes(d)?'<div class="knote">Data aktual lapangan untuk tanggal ini tersedia setelah update pukul 22.00 WITA. Tanggal di bagian atas tetap menampilkan data lapangan terakhir.</div>':'';
  const exp=[...new Set(G.flatMap(g=>OWN[g]))];const rep=Object.keys(A);const miss=exp.filter(o=>!rep.includes(o));
  const T=Object.values(A).reduce((s,a)=>({reg:s.reg+a.reg,rd:s.rd+a.rd,bd:s.bd+a.bd,op:s.op+a.op,sv:s.sv+a.sv}),{reg:0,rd:0,bd:0,op:0,sv:0});
  const lbl=grp==='DT'?'DT':grp==='A2B'?'Unit A2B':'Unit';
- let h=`<div class="kk">
+ let h=note+`<div class="kk">
  <div class="k"><div class="l">${lbl} terdaftar</div><div class="v">${nf(T.reg)}<small> unit</small></div><div class="d">${rep.length} owner melapor</div></div>
  <div class="k"><div class="l">${lbl} siap pagi</div><div class="v g">${nf(T.rd)}<small> unit</small></div><div class="d ${T.reg&&T.rd/T.reg>=.85?'g':'a'}">${T.reg?nf(T.rd/T.reg*100,1)+'% kesiapan':'–'}</div></div>
  <div class="k"><div class="l">Breakdown</div><div class="v r">${nf(T.bd)}<small> unit</small></div><div class="d">menurut laporan PJO</div></div>
@@ -1200,7 +1205,8 @@ function draw(offline){const B=$('kspBody');
  B.querySelectorAll('tr.krow').forEach(tr=>{const t=()=>{const o=tr.dataset.o,dt=tr.nextElementSibling,op=!openO.has(o);op?openO.add(o):openO.delete(o);tr.classList.toggle('open',op);tr.setAttribute('aria-expanded',op);dt.hidden=!op};tr.onclick=t;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
  const ka=B.querySelector('.kall');if(ka)ka.onclick=()=>{const all=rep.every(o=>openO.has(o));rep.forEach(o=>all?openO.delete(o):openO.add(o));draw(offline)}}
 document.querySelectorAll('#kesiapan .seg button').forEach(b=>b.onclick=()=>{grp=b.dataset.g;document.querySelectorAll('#kesiapan .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
-$('kspD').onchange=()=>draw();$('kspRf').onclick=()=>load(true);
+$('kspD').onchange=()=>{KT=$('kspD').value;if(window.dashSetDay)window.dashSetDay(KT);draw()};
+addEventListener('daychange',e=>{KT=e.detail;draw()});$('kspRf').onclick=()=>load(true);
 window.kspShow=function(data){DD=data||DD;load();clearInterval(timer);timer=setInterval(()=>{if(location.hash==='#kesiapan')load()},300000)};
 addEventListener('online',()=>{if(location.hash==='#kesiapan')load()});
 })();
