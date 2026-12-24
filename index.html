@@ -520,6 +520,8 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt>Laporan PJO</dt><dd>Diisi PJO owner/vendor melalui formulir sebelum aktivitas; satu laporan per owner per jenis unit per hari</dd>
    <dt>Laporan ganda</dt><dd>Bila PJO mengirim lebih dari sekali untuk owner, jenis unit dan tanggal yang sama, yang dipakai laporan terakhir (cap waktu terbaru); nomor unit yang tertulis dua kali dihitung satu</dd>
    <dt>Terdaftar · Siap</dt><dd>Jumlah unit menurut laporan PJO</dd>
+   <dt>Format formulir</dt><dd>PJO memilih owner, lalu memberi SATU status untuk setiap unit dari Master Unit (Siap · Breakdown · Tanpa operator · Servis · Standby); unit terdaftar = jumlah unit di tabel, unit siap = jumlah berstatus Siap. Owner di luar daftar memakai isian manual</dd>
+   <dt>Master Unit</dt><dd>Daftar nomor lambung per owner &amp; jenis unit di sheet "Master Unit"; unit keluar/masuk diubah di sheet itu lalu formulir disusun ulang</dd>
    <dt>Unit siap (nomor lambung)</dt><dd>Daftar nomor lambung unit siap yang ditulis PJO; diberi tanda ⚠ bila jumlahnya berbeda dengan jumlah unit siap yang dilaporkan</dd>
    <dt>Detail owner</dt><dd>Ketuk baris owner untuk melihat nomor lambung per jenis unit: siap · breakdown · tanpa operator · servis · standby, P2H, perkiraan siap dan catatan</dd>
    <dt>Siap tapi tidak bekerja</dt><dd>Unit yang dilaporkan siap pagi tetapi tidak tercatat bekerja pada data harian (DT: timesheet ritase; A2B: jam working &gt; 0); dicocokkan per nomor unit</dd>
@@ -1106,12 +1108,20 @@ function ptime(s){const m=(s||'').match(/(\d{1,2})[:.](\d{2})/);return m?m[1].pa
 const units=s=>{const seen=new Set();return(s||'').split(/[,;\n]+/).map(x=>x.trim().replace(/\s+/g,' ')).filter(x=>{if(!x||/^(-|tidak ada|nihil|kosong|0)$/i.test(x))return false;const k=x.toUpperCase().replace(/[\s\-]/g,'');if(seen.has(k))return false;seen.add(k);return true})};
 function parse(t){const a=csv(t);if(a.length<2)return[];const H=a[0].map(h=>h.toLowerCase());const ix=k=>H.findIndex(h=>k.some(x=>h.includes(x)));
  const c={ts:ix(['cap waktu','timestamp','stempel']),d:ix(['tanggal']),o:H.findIndex(h=>/owner|vendor/.test(h)&&!/lainnya/.test(h)),ol:H.findIndex(h=>/owner.*lainnya|vendor.*lainnya/.test(h)),p:ix(['nama pjo','pjo']),j:ix(['jenis']),reg:ix(['terdaftar']),rd:H.findIndex(h=>/jumlah.*siap/.test(h)),bd:ix(['breakdown']),op:ix(['tanpa operator']),sv:ix(['servis']),sb:H.findIndex(h=>/standby/.test(h)||(/lainnya/.test(h)&&!/owner|vendor/.test(h))),eta:ix(['perkiraan']),p2:ix(['p2h']),rs:H.findIndex(h=>/unit siap.*(nomor|lambung)/.test(h)),nt:ix(['catatan'])};
- if(c.rd<0)c.rd=H.findIndex(h=>/^siap|unit siap/.test(h));
+ if(c.rd<0)c.rd=H.findIndex(h=>/^siap|unit siap/.test(h));c.ul=H.findIndex(h=>/unit lain/.test(h));
+ const GC=a[0].map((h,i)=>{const m=String(h).trim().match(/^status unit (.+?) [\u2013\u2014-] (.+?) \[(.+)\]$/i);return m?{i,o:m[1].trim().toUpperCase(),j:m[2].trim(),u:m[3].trim()}:null}).filter(Boolean);
+ const ST={'siap':'rs','breakdown':'bd','tanpa operator':'op','servis':'sv','standby':'sb'};
  const g=(r,k)=>c[k]>=0?(r[c[k]]||'').trim():'';const map={};
- a.slice(1).forEach(r=>{const d=pdate(g(r,'d'))||pdate(g(r,'ts'));let o=g(r,'o').toUpperCase().trim();if((!o||/^LAINNYA/.test(o))&&g(r,'ol'))o=g(r,'ol').toUpperCase().trim();const j0=g(r,'j').replace(/\s+/g,' ')||'Lainnya';const j=j0.charAt(0).toUpperCase()+j0.slice(1).toLowerCase();if(!d||!o)return;
+ const put=(k,rec)=>{const pv=map[k];if(pv&&tsv(pv.ts)>tsv(rec.ts))return;map[k]=rec};
+ a.slice(1).forEach(r=>{const d=pdate(g(r,'d'))||pdate(g(r,'ts'));
+  const gv=GC.filter(x=>(r[x.i]||'').trim());
+  if(d&&gv.length){const G={};gv.forEach(x=>{const k=x.o+'|'+x.j;const R=G[k]||(G[k]={o:x.o,j:x.j,rs:[],bd:[],op:[],sv:[],sb:[]});const f=ST[(r[x.i]||'').trim().toLowerCase()]||'sb';R[f].push(x.u)});
+   const ul=g(r,'ul'),nt=[g(r,'nt'),ul?'Unit lain: '+ul:''].filter(Boolean).join(' · ');
+   Object.values(G).forEach(R=>{const j=R.j.charAt(0).toUpperCase()+R.j.slice(1).toLowerCase();const reg=R.rs.length+R.bd.length+R.op.length+R.sv.length+R.sb.length;
+    put(d+'|'+R.o+'|'+j.toLowerCase(),{d,o:R.o,j,grp:/dump|truck/i.test(j)?'DT':'A2B',pjo:g(r,'p'),ts:g(r,'ts'),jam:ptime(g(r,'ts')),reg,rd:R.rs.length,rs:R.rs,bd:R.bd,op:R.op,sv:R.sv,sb:R.sb,eta:g(r,'eta'),p2h:g(r,'p2'),nt,src:'tabel'})});return}let o=g(r,'o').toUpperCase().trim();if((!o||/^LAINNYA/.test(o))&&g(r,'ol'))o=g(r,'ol').toUpperCase().trim();const j0=g(r,'j').replace(/\s+/g,' ')||'Lainnya';const j=j0.charAt(0).toUpperCase()+j0.slice(1).toLowerCase();if(!d||!o)return;
   const grp=/dump|dt\b|truck/i.test(j)?'DT':'A2B';const k=d+'|'+o+'|'+j.toLowerCase();
   const rec={d,o,j,grp,pjo:g(r,'p'),ts:g(r,'ts'),jam:ptime(g(r,'ts')),reg:parseFloat(g(r,'reg'))||0,rd:parseFloat(g(r,'rd'))||0,rs:units(g(r,'rs')),bd:units(g(r,'bd')),op:units(g(r,'op')),sv:units(g(r,'sv')),sb:units(g(r,'sb')),eta:g(r,'eta'),p2h:g(r,'p2'),nt:g(r,'nt')};
-  const pv=map[k];if(pv&&tsv(pv.ts)>tsv(rec.ts))return;map[k]=rec});return Object.values(map)}
+  put(k,rec)});return Object.values(map)}
 function tsv(s){const m=(s||'').match(/(\d{1,4})[\/-](\d{1,2})[\/-](\d{2,4})\D+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?/);if(!m)return 0;let y,mo,d;if(m[1].length===4){y=+m[1];mo=+m[2];d=+m[3]}else{d=+m[1];mo=+m[2];y=+m[3]}return Date.UTC(y,mo-1,d,+m[4],+m[5],+(m[6]||0))}
 function load(force){if(!KSP_CSV||KSP_CSV.indexOf('__')===0){draw();return}
  $('kspSt').textContent='Memuat…';
