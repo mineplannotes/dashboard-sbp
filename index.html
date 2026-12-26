@@ -178,7 +178,7 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 
 <style>.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr))}@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:12px}.kpi .v{font-size:22px}.kpi .d{font-size:12px}}.kpi .v{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1}.kpi .k{color:var(--mut);font-size:13px}.kpi .d{font-size:13px;margin-top:4px}
 .bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--green)}</style>
-<section class="sec wrap" id="ringkas" style="padding-bottom:10px"><div class="kpis" id="kpis"></div><p class="sub" style="margin:8px 0 0">▲▼ = perubahan dibanding hari sebelumnya · grafik kecil = tren 7 hari terakhir.</p></section>
+<section class="sec wrap" id="ringkas" style="padding-bottom:10px"><div class="kpis" id="kpis"></div><p class="sub" style="margin:8px 0 0">▲▼ = perubahan dibanding hari sebelumnya · grafik kecil = tren 7 hari terakhir.</p><div class="ev-home" id="evHome"></div></section>
 <style>.tabbar{position:sticky;top:0;z-index:5;background:var(--tabbg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .tabbar .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabbar .wrap::-webkit-scrollbar{display:none}
 .tabbar button{border:0;background:none;border-radius:0;min-height:48px;padding:0 14px;font-size:15px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap;flex:0 0 auto}
@@ -289,7 +289,7 @@ document.addEventListener('touchcancel',()=>{ts=null},{passive:true});
 @media(max-width:380px){.grpbar button{padding:0 8px;font-size:12px}}
 </style>
 <nav class="tabbar" aria-label="Bagian dashboard"><div class="wrap grpbar" id="grpbar" role="group" aria-label="Kelompok menu"><button type="button" data-g="ops" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18"/><path d="M5 18v-3a7 7 0 0 1 14 0v3"/><path d="M10 8V5.5h4V8"/><path d="M12 8v4"/></svg><span>Operasi</span></button><button type="button" data-g="qc" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>Kualitas &amp; Stok</span></button><button type="button" data-g="rep" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 17v-3M13 17v-5M16 17v-2"/></svg><span>Laporan</span></button><button type="button" data-g="tool" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Alat Bantu</span></button></div><div class="wrap" role="tablist" id="tabbar">
- <button role="tab" data-t="rencana" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M9 15l2 2 4-4"/></svg><span>Rencana Harian</span></button><button role="tab" data-t="kesiapan" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Kesiapan Unit</span></button><button role="tab" data-t="produksi" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg><span>Produksi</span></button><button role="tab" data-t="alat" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h10"/><circle cx="5.5" cy="18" r="1.5"/><circle cx="10.5" cy="18" r="1.5"/><path d="M4 15h8l-1-4H6z"/><path d="M11 11l5-6 4 3-3 4"/><path d="M17 12l2 3"/></svg><span>Alat &amp; Armada</span></button><button role="tab" data-t="jam" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Jam Kerja</span></button><button role="tab" data-t="solar" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 20h12"/><path d="M6 8h6"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span>BBM</span></button><button role="tab" data-t="kadar" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20"/><path d="M4 19c2-6 5-10 8-10s6 4 8 10"/><path d="M9 14h.01M13 12h.01M15 15h.01"/></svg><span>Kadar Dome</span></button><button role="tab" data-t="roa" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>Analisa Lab</span></button><button role="tab" data-t="stok" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Stok</span></button><button role="tab" data-t="barging" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l2 3h14l2-3"/><path d="M5 17V12h14v5"/><path d="M8 12V8h8v4"/><path d="M12 4v4"/></svg><span>Pengapalan</span></button><button role="tab" data-t="mingguan" data-g="rep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-7"/><path d="M16 6h4v4"/></svg><span>Ringkasan Mingguan</span></button><button role="tab" data-t="kalk" data-g="tool"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Kalkulator</span></button><button role="tab" data-t="parameter" data-g="tool"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Parameter</span></button>
+ <button role="tab" data-t="rencana" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M9 15l2 2 4-4"/></svg><span>Rencana Harian</span></button><button role="tab" data-t="kesiapan" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Kesiapan Unit</span></button><button role="tab" data-t="produksi" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg><span>Produksi</span></button><button role="tab" data-t="alat" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h10"/><circle cx="5.5" cy="18" r="1.5"/><circle cx="10.5" cy="18" r="1.5"/><path d="M4 15h8l-1-4H6z"/><path d="M11 11l5-6 4 3-3 4"/><path d="M17 12l2 3"/></svg><span>Alat &amp; Armada</span></button><button role="tab" data-t="jam" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span>Jam Kerja</span></button><button role="tab" data-t="solar" data-g="ops"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v15"/><path d="M3 20h12"/><path d="M6 8h6"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg><span>BBM</span></button><button role="tab" data-t="kadar" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20"/><path d="M4 19c2-6 5-10 8-10s6 4 8 10"/><path d="M9 14h.01M13 12h.01M15 15h.01"/></svg><span>Kadar Dome</span></button><button role="tab" data-t="roa" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>Analisa Lab</span></button><button role="tab" data-t="stok" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Stok</span></button><button role="tab" data-t="barging" data-g="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l2 3h14l2-3"/><path d="M5 17V12h14v5"/><path d="M8 12V8h8v4"/><path d="M12 4v4"/></svg><span>Pengapalan</span></button><button role="tab" data-t="mingguan" data-g="rep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M4 15l5-5 4 3 7-7"/><path d="M16 6h4v4"/></svg><span>Ringkasan Mingguan</span></button><button role="tab" data-t="eval" data-g="rep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M8 13l3 3 5-6"/></svg><span>Evaluasi Otomatis</span><span class="badge" id="evBadge"></span></button><button role="tab" data-t="kalk" data-g="tool"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Kalkulator</span></button><button role="tab" data-t="parameter" data-g="tool"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Parameter</span></button>
 </div></nav>
 
 <style>.rh-al{border-left:5px solid var(--red);background:var(--ld4)}.rh-al p{margin:4px 0;font-size:13.5px}
@@ -336,7 +336,9 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
  <h2>Tren &amp; tabel perbandingan</h2><div class="wg">
  <div class="wc"><h3>Capaian produksi terhadap plan</h3><div class="s">% per minggu (seluruh hari tersedia) · minggu terpilih diberi warna</div><svg id="wc9"></svg></div>
  <div class="wc"><h3>Tabel perbandingan</h3><div class="s">nilai minggu A, minggu B dan selisih</div><div class="scroll" id="wtbl"></div></div></div>
+ <div class="card" id="wkEval" style="margin-top:16px"></div>
 </section>
+<section class="sec wrap tabpane" data-tab="eval" id="eval"><div class="ev-top"><div><h2>Evaluasi Otomatis</h2><p class="sub" id="evSub"></p></div><div class="ev-act"><span class="ev-chip">Dihitung ulang tiap 22.00 &amp; saat tanggal diganti</span><button type="button" class="ev-chip" id="evCopy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Salin untuk WA</button></div></div><div id="evBody"></div></section>
 <section class="sec wrap tabpane" data-tab="produksi" id="produksi">
  <h2>Produksi Ore Harian vs Plan</h2><p class="sub">Candlestick: badan candle = selisih aktual terhadap plan harian (garis putus-putus); hijau di atas plan, merah di bawah plan; garis tebal = produksi aktual. Klik candle untuk memilih tanggal.</p>
  <div class="card"><svg id="chProd" width="100%" height="280" role="img" aria-label="Grafik produksi harian"></svg></div>
@@ -686,6 +688,7 @@ fetch('roa.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(boot).catc
    <dt>Tonase dome</dt><dd>Increment × ton/increment × SF</dd>
    <dt>Blending</dt><dd>Rata-rata kadar tertimbang tonase</dd>
   </dl></div>
+  <div class="card" id="evPrm" style="grid-column:1/-1"></div>
   <div class="card"><h3 style="margin-bottom:10px">ROA laboratorium</h3><dl>
    <dt>Sumber</dt><dd>Report of Analysis (ROA) Laboratorium PT Sumber Bumi Putera; angka disalin apa adanya dari PDF laporan, setiap ROA baru ditambahkan tanpa menghapus yang lama</dd>
    <dt>Kelompok sampel</dt><dd>Dibaca dari Sample ID: "SM DM"/"DOME" = dome · "/ SL" = stockpile, jetty, IRA · "SC" = sampel channel</dd>
@@ -802,7 +805,7 @@ function render(){
   ['Konsumsi solar',hasFuel?f0(fuel)+'<small> L</small>':'–',hasFuel?`${(x.fuel||[]).filter(fo).length} pengisian unit`:'Data belum tersedia',null,hasFuel?dlt(fuS):'',spark(fuS)]];
  $('kpis').innerHTML=k.map(([t,v,d,p,dl,sp])=>`<div class="card kpi"><div class="k">${t}</div><div class="v">${v}</div><div class="kr"><div class="kdl">${dl||''}</div>${sp||''}</div><div class="d">${esc(d)}</div>${p!=null?`<div class="bar"><i style="width:${Math.min(100,p*100)}%;background:${p<.9?'var(--down)':'var(--up)'}"></i></div>`:''}</div>`).join('');
  tickerT(x,pd);
- drawProd();fronts(pd);bargingT();stokT();jamT();neracaT();obT();drawRain();bandingT();unitFront(x);ctT(x);flow(x);drawHour(x);ownerTable(x);attention(x);loaderT(x);trend();routesT(x);a2bT(x);dtT(x);solarT(x);kadar();kadarDet();
+ drawProd();fronts(pd);bargingT();stokT();jamT();neracaT();obT();drawRain();bandingT();unitFront(x);ctT(x);flow(x);drawHour(x);ownerTable(x);attention(x);loaderT(x);trend();routesT(x);a2bT(x);dtT(x);solarT(x);kadar();kadarDet();if(window.evalT)evalT();
  $('gen').textContent='Data diperbarui: '+new Date(D.meta.generated).toLocaleString('id-ID');
 }
 function drawProd(){const svg=$('chProd');const W=svg.clientWidth||700,H=280,m={l:46,r:12,t:14,b:26};
@@ -1173,9 +1176,207 @@ function boot(data){D=data;days=Object.keys(D.days).sort();const wa=days.filter(
  addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.closest('#tabbar'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
  const ro=new ResizeObserver(()=>{drawProd();drawHour(D.days[cur]||{});trend()});ro.observe($('chProd'));
  sync()}
+window.EVAPI={get D(){return D},get cur(){return cur},days:()=>days,planDay,prodTotal,a2bAgg,dtAgg,T,setTab,f0,f1,f2,pc,esc,dlab,dshort};
 initTabs();fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(boot).then(()=>fetch('rencana.json',{cache:'no-store'})).then(r=>r&&r.ok?r.json():null).then(R=>{rencanaInit(R);setTab(location.hash.slice(1)||'rencana',false);try{kalkInit()}catch(e){console.log('kalk',e)}}).catch(e=>{if(!D)$('lead').textContent='Data gagal dimuat: '+e.message;else console.log('rencana',e)})
 }
 </script>
+<style id="evcss">
+[data-theme=light]{--kr:#c92a2a;--kr-bg:#fff5f5;--kr-ln:rgba(201,42,42,.3);--pe:#d9480f;--pe-bg:#fff4e6;--pe-ln:rgba(217,72,15,.28);--in:#1971c2;--in-bg:#eef6fd;--in-ln:rgba(25,113,194,.25);--evsoft:#f6f9fc;--evchip:#eef3f8}
+[data-theme=dark]{--kr:#ff6b6b;--kr-bg:#2a1414;--kr-ln:rgba(255,107,107,.3);--pe:#ffa94d;--pe-bg:#2b1d0e;--pe-ln:rgba(255,169,77,.3);--in:#74c0fc;--in-bg:#0e2233;--in-ln:rgba(116,192,252,.25);--evsoft:#0b1a27;--evchip:#16293a}
+.ev-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.ev-act{display:flex;gap:8px;flex-wrap:wrap}
+.ev-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--evchip);color:var(--mut);white-space:nowrap;border:0}
+button.ev-chip{cursor:pointer;color:var(--ink);font-family:inherit;min-height:32px}
+.ev-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.2fr);gap:12px;margin-top:14px}
+.ev-box{padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.ev-box .l{font-size:12.5px;font-weight:700}.ev-box .v{font-size:30px;font-weight:800;line-height:1.15}.ev-box .n{font-size:12px;color:var(--mut)}
+.ev-box.k{background:var(--kr-bg);border-color:var(--kr-ln);color:var(--kr)}.ev-box.p{background:var(--pe-bg);border-color:var(--pe-ln);color:var(--pe)}.ev-box.i{background:var(--in-bg);border-color:var(--in-ln);color:var(--in)}
+.ev-area{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.ev-area button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit;min-height:30px}
+.ev-area button[aria-pressed=true]{border-color:#f07c1b;box-shadow:inset 0 0 0 1px #f07c1b}
+.ev-d{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.ev-d.k{background:var(--kr)}.ev-d.p{background:var(--pe)}.ev-d.i{background:var(--in)}.ev-d.o{background:var(--ok)}
+.ev-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.ev-side{display:grid;gap:16px}
+.ev-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ev-col{display:grid;gap:18px;align-content:start}
+.ev-gh{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:0 0 8px}
+.ev-gh .c{font-size:12px;font-weight:700;color:var(--mut)}
+.ev-gh .ic{width:18px;height:18px}
+.ev-ag{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start;cursor:pointer}
+.ev-ag:first-child{border-top:0}
+.ev-no{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+.ev-no.k{background:var(--kr-bg);color:var(--kr)}.ev-no.p{background:var(--pe-bg);color:var(--pe)}.ev-no.i{background:var(--in-bg);color:var(--in)}
+.ev-ag .t{font-weight:700;font-size:14px;line-height:1.35}.ev-ag .s{font-size:12px;color:var(--mut)}
+.ev-ag .m{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:12.5px;text-align:right;white-space:nowrap;margin-left:auto;padding-left:8px}
+.ev-f{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:13px 15px 12px 17px;position:relative;overflow:hidden}
+.ev-f:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.ev-f.k:before{background:var(--kr)}.ev-f.p:before{background:var(--pe)}.ev-f.i:before{background:var(--in)}
+.ev-f .hd{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.ev-f .tt{font-weight:800;font-size:14.5px;line-height:1.35}
+.ev-f .nm{font-size:13px;margin-top:4px}
+.ev-lv{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.ev-lv.k{background:var(--kr-bg);color:var(--kr)}.ev-lv.p{background:var(--pe-bg);color:var(--pe)}.ev-lv.i{background:var(--in-bg);color:var(--in)}
+.ev-q{margin-top:8px;background:var(--evsoft);border-radius:9px;padding:7px 10px;font-size:12.5px;display:flex;gap:7px;align-items:flex-start}
+.ev-q .ic{width:15px;height:15px;color:var(--blue-t);margin-top:1px}
+.ev-ft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px}
+.ev-rule{font-size:11.5px;color:var(--mut);display:flex;gap:5px;align-items:flex-start}
+.ev-rule .ic{width:13px;height:13px;margin-top:2px}
+.ev-lk{color:var(--blue-t);font-weight:700;font-size:12.5px;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.ev-t{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.ev-t th{color:var(--mut);font-weight:600;text-align:right;padding:5px 8px;border-bottom:1px solid var(--line);position:static!important}
+.ev-t td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ev-t th:first-child,.ev-t td:first-child,.ev-t .l{text-align:left}
+.ev-t .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.ev-dots{display:inline-flex;gap:3px}.ev-dots i{width:11px;height:11px;border-radius:3px;background:var(--evchip);display:inline-block}.ev-dots i.on{background:var(--kr)}.ev-dots i.na{background:transparent;border:1px dashed var(--line)}
+.ev-ok{padding:18px;text-align:center;color:var(--ok);font-weight:700}
+.ev-home{margin-top:12px}
+.ev-home .card{padding:14px 16px}
+.ev-home .hh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ev-home .lvs{display:flex;gap:6px;flex-wrap:wrap}
+.ev-home .ags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin-top:6px}
+.ev-home .ags .ev-ag:nth-child(2){border-top:0}
+#eval .ic,#evHome .ic,#wkEval .ic,#evPrm .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ev-ft{flex-wrap:wrap}.ev-ft .ev-lk{margin-left:auto;white-space:normal;text-align:right}
+.ev-ag .m{white-space:normal;max-width:46%;overflow-wrap:anywhere}
+#tabbar .badge{background:#e03131;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:0 6px;line-height:17px;margin-left:2px}
+#tabbar .badge:empty{display:none}
+@media(max-width:1100px){.ev-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ev-grid{display:flex;flex-direction:column}.ev-side{display:contents}.ev-side>:first-child{order:1}.ev-grid>.ev-cols{order:2}.ev-side>:not(:first-child){order:3}.ev-sum{grid-template-columns:repeat(3,minmax(0,1fr))}.ev-sum .ev-box.a{grid-column:1/-1}.ev-home .ags{grid-template-columns:minmax(0,1fr)}.ev-home .ags .ev-ag:nth-child(2){border-top:1px solid var(--line)}}
+@media(max-width:600px){.ev-box{padding:9px 11px}.ev-box .v{font-size:24px}.ev-box .n{display:none}.ev-sum{gap:8px}}
+</style>
+<script>
+(function(){
+const A=()=>window.EVAPI;if(!A())return;
+const $=i=>document.getElementById(i);
+const I={bars:'<path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/>',exca:'<path d="M3 18h10"/><circle cx="5.5" cy="18" r="1.5"/><circle cx="10.5" cy="18" r="1.5"/><path d="M4 15h8l-1-4H6z"/><path d="M11 11l5-6 4 3-3 4"/>',truck:'<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',flask:'<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><path d="M12 17h.01"/>',rule:'<path d="M4 6h16M4 12h10M4 18h7"/>',ev:'<path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M8 13l3 3 5-6"/>',cpy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const LV={k:'Kritis',p:'Perhatian',i:'Info'},RK={k:0,p:1,i:2};
+/* ===== Batas pemicu (sumber tunggal: dipakai evaluasi & ditampilkan di tab Parameter) ===== */
+const EV={prod_p:.8,prod_hi:1.5,mtd_p:.9,mtd_k:.75,pa_k:.8,bd_jam:8,bd_hari_p:3,dt_rit:null,dt_porsi:.1,os_p:.2,jam_p:.25,ni_k:1.2,crm_bias:.05,crm_min:1,dup_rpd:.1,stok_sel:.05};
+const GRP={prod:['Produksi','bars'],alat:['Alat berat','exca'],dt:['Dump truck','truck'],jam:['Jam kerja','clock'],kadar:['Kadar & QC lab','flask'],data:['Stok & kualitas data','db']};
+let ROA=null;fetch('roa.json').then(r=>r.ok?r.json():null).then(j=>{ROA=j;evalT()}).catch(()=>{});
+const fN=(n,d)=>(+n).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=v=>(v>0?'+':v<0?'−':'')+fN(Math.abs(v)*100,1)+'%';
+
+function evalDay(dk){const X=A(),D=X.D,t=X.T(),days=X.days();const x=D.days[dk]||{};const out=[];const {f0,f1,f2,pc,dshort}=X;
+ const add=(g,l,o)=>out.push(Object.assign({g,l},o));
+ /* --- Produksi --- */
+ const pd=X.planDay(dk),FR=D.cfg.fronts;const P=x.prod||{};
+ const fr=FR.map((n,i)=>({n,plan:pd[i]||0,act:(P[n]||[0])[0]||0,rit:(P[n]||[0,0])[1]||0}));
+ const zero=fr.filter(f=>f.plan>0&&f.act<=0),low=fr.filter(f=>f.plan>0&&f.act>0&&f.act/f.plan<EV.prod_p);
+ const hasProd=Object.keys(P).length>0;
+ if(hasProd&&zero.length){const loss=zero.reduce((a,f)=>a+f.plan,0);
+  const det=zero.map(f=>{const k='F'+f.n.replace(/\D/g,'');const al=(x.a2b||[]).filter(r=>r[9]===k&&r[3]>0).length;const dt=((x.dtf||{})[f.n]||[]).length;return al?`Di ${f.n} ada <b>${al} alat berat</b> bekerja di lokasi, tetapi ${dt?dt+' DT':'<b>0 DT</b>'} dan 0 ritase.`:''}).filter(Boolean).join(' ');
+  add('prod','k',{s:1,t:`${zero.map(f=>f.n).join(' & ')} tidak berproduksi (0 t)`,nm:`Plan ${zero.map(f=>f0(f.plan)+' t').join(' + ')}${zero.length>1?' = <b>'+f0(loss)+' t</b>':''} tidak tercapai. ${det}`,m:'−'+f0(loss)+' t vs plan',r:'Front punya plan harian tetapi aktual 0 t',q:zero.length&&det?`Kenapa alat di ${zero[0].n} tidak dilayani DT? Akses jalan, belum ada dome tujuan, atau DT dialihkan ke front lain?`:'Apa penyebab front tidak beroperasi: alat, akses, cuaca, atau material?',tab:'produksi#front',tl:'Produksi › Per front'})}
+ if(hasProd&&low.length){low.sort((a,b)=>a.act/a.plan-b.act/b.plan);const loss=low.reduce((a,f)=>a+f.plan-f.act,0);
+  add('prod','p',{s:4,t:low.length===1?`${low[0].n} hanya ${pc(low[0].act/low[0].plan)} dari plan`:`${low.length} front di bawah ${fN(EV.prod_p*100,0)}% plan`,nm:low.map(f=>`<b>${f.n}</b>: ${f0(f.act)} t dari plan ${f0(f.plan)} t (${pc(f.act/f.plan)})`).join(' · '),m:'−'+f0(loss)+' t',r:`Front di bawah ${fN(EV.prod_p*100,0)}% plan harian`,q:`Apa kendala loading di ${low[0].n}: alat, material, atau jumlah DT?`,tab:'produksi#front',tl:'Produksi › Per front'})}
+ const hi=fr.filter(f=>f.act>0&&(f.plan<=0||f.act/f.plan>EV.prod_hi));
+ if(hasProd&&hi.length)add('prod','i',{s:20,t:hi.length===1?`${hi[0].n} ${hi[0].plan>0?'jauh di atas plan':'berproduksi tanpa plan'}`:'Front berproduksi tanpa plan / jauh di atas plan',nm:hi.map(f=>f.plan>0?`<b>${f.n}</b>: ${f0(f.act)} t = ${pc(f.act/f.plan)} dari plan ${f0(f.plan)} t`:`<b>${f.n}</b>: ${f0(f.act)} t tanpa plan`).join(' · '),r:`Aktual tanpa plan / di atas ${fN(EV.prod_hi*100,0)}% plan`,q:'Apakah pembagian plan per front perlu diperbarui sesuai kondisi lapangan?',tab:'produksi#front',tl:'Produksi › Per front'});
+ const prev=days.filter(d=>d<=dk);const mtd=prev.reduce((a,d)=>a+X.prodTotal(d),0),mtdP=prev.reduce((a,d)=>a+X.planDay(d).reduce((p,q)=>p+q,0),0);
+ if(mtdP>0&&mtd/mtdP<EV.mtd_p){const r=mtd/mtdP;const prodD=X.prodTotal(dk),planD=pd.reduce((a,b)=>a+b,0);
+  add('prod',r<EV.mtd_k?'k':'p',{s:6,t:`Kumulatif bulan ${pc(r)} dari plan`,nm:`${f0(mtd)} t dari plan ${f0(mtdP)} t s/d ${dshort(dk)} (kurang ${f0(mtdP-mtd)} t). Produksi hari ini ${f0(prodD)} t = ${pc(planD?prodD/planD:null)} dari plan ${f0(planD)} t.`,m:'−'+f0(mtdP-mtd)+' t',r:`Kumulatif di bawah ${fN(EV.mtd_p*100,0)}% plan (kritis < ${fN(EV.mtd_k*100,0)}%)`,q:'Berapa tambahan ton per hari yang dibutuhkan untuk mengejar target bulan?',tab:'produksi',tl:'Produksi'})}
+ /* --- Alat berat --- */
+ const a2=x.a2b||[];
+ if(a2.length){const ag=X.a2bAgg(a2);
+  // BD berulang 7 hari
+  const ix=days.indexOf(dk);const w7=days.slice(Math.max(0,ix-6),ix+1).filter(d=>(D.days[d].a2b||[]).length);const cnt={};
+  w7.forEach((d,j)=>(D.days[d].a2b||[]).forEach(r=>{if(r[6]>=EV.bd_jam){const o=cnt[r[0]]=cnt[r[0]]||{u:r[0],n:0,j:0,h:{}};o.n++;o.j+=r[6];o.h[d]=1}}));
+  const rep=Object.values(cnt).filter(o=>o.n>=EV.bd_hari_p).sort((a,b)=>b.n-a.n||b.j-a.j);
+  const full=w7.length>=7?rep.filter(o=>o.n>=w7.length):[];const part=rep.filter(o=>!full.includes(o));
+  const tbl=L=>`<table class="ev-t"><tr><th>Unit</th><th class="l">${w7.map(d=>d.slice(8)).join(' ')}</th><th>BD</th></tr>${L.map(o=>`<tr><td><b>${X.esc(o.u)}</b></td><td class="l"><span class="ev-dots">${w7.map(d=>`<i class="${o.h[d]?'on':''}"></i>`).join('')}</span></td><td class="mono" style="color:var(--kr);font-weight:700">${f1(o.j)} j</td></tr>`).join('')}</table>`;
+  if(full.length){const J=full.reduce((a,o)=>a+o.j,0);add('alat','k',{s:2,t:`${full.length} unit breakdown ${w7.length} hari berturut-turut`,nm:`${full.map(o=>X.esc(o.u)).join(', ')}: total <b>±${f0(J)} jam alat</b> hilang (${dshort(w7[0])}–${dshort(dk)}).${part.length?` Ditambah ${part.length} unit lain BD ${Math.min(...part.map(o=>o.n))}–${Math.max(...part.map(o=>o.n))} dari ${w7.length} hari.`:''}`,m:'±'+f0(J)+' jam alat',x:tbl(full),r:`Breakdown ≥ ${EV.bd_jam} jam pada ${w7.length} dari ${w7.length} hari terakhir`,q:'Apa status perbaikan dan perkiraan siap? Perlu unit pengganti dari owner?',tab:'alat#perhatian',tl:'Alat & Armada › Breakdown'})}
+  else if(part.length){const J=part.reduce((a,o)=>a+o.j,0);add('alat','p',{s:7,t:`${part.length} unit breakdown berulang`,nm:`${part.slice(0,6).map(o=>`${X.esc(o.u)} (${o.n}/${w7.length} hari)`).join(', ')}${part.length>6?' …':''}. Total ±${f0(J)} jam.`,m:'±'+f0(J)+' jam alat',x:tbl(part.slice(0,8)),r:`Breakdown ≥ ${EV.bd_jam} jam pada ≥ ${EV.bd_hari_p} dari 7 hari terakhir`,q:'Apa penyebab breakdown berulang dan rencana perbaikannya?',tab:'alat#perhatian',tl:'Alat & Armada › Breakdown'})}
+  out.rep={w7,rep};
+  if(ag.PA!=null&&ag.PA<t.PA){const by={};a2.forEach(r=>{(by[r[1]]=by[r[1]]||[]).push(r)});const ow=Object.entries(by).map(([o,rs])=>({o,a:X.a2bAgg(rs),bd:rs.filter(r=>r[6]>0).length})).filter(z=>z.a.PA!=null&&z.a.PA<t.PA).sort((a,b)=>a.a.PA-b.a.PA);
+   add('alat',ag.PA<EV.pa_k?'k':'p',{s:3,t:`PA alat berat ${pc(ag.PA)} (target ${pc(t.PA)})`,nm:`${ow.slice(0,4).map(z=>`${X.esc(z.o)} ${pc(z.a.PA)}${z.bd?` (${z.bd} unit BD)`:''}`).join(', ')}. Total ${f1(ag.BD)} jam breakdown dalam sehari.`,m:ow[0]?X.esc(ow[0].o)+' '+pc(ow[0].a.PA):'',r:`PA di bawah target ${pc(t.PA)} (kritis < ${pc(EV.pa_k)})`,q:'Owner mana yang perlu dipanggil untuk rencana perbaikan dan unit cadangan?',tab:'alat#owner',tl:'Alat & Armada › Per owner'})}
+  const eu=a2.filter(r=>r[7]>0&&(r[7]-r[6])/r[7]>=t.PA&&r[3]/r[7]<t.EU).sort((a,b)=>a[3]/a[7]-b[3]/b[7]);
+  if(eu.length){const z=eu[0];add('alat','p',{s:9,t:`${eu.length} alat siap tetapi kurang dipakai`,nm:`${X.esc(z[0])}: siap ${f1(z[7]-z[6])} jam, working ${f1(z[3])} jam (EU ${pc(z[3]/z[7])}). ${eu.slice(1,3).map(r=>`${X.esc(r[0])} EU ${pc(r[3]/r[7])}`).join(', ')}.`,m:eu.length+' unit',r:`EU di bawah ${pc(t.EU)} padahal PA tercapai`,q:'Kenapa unit standby? Tidak ada front, menunggu DT, atau tanpa operator?',tab:'alat#perhatian',tl:'Alat & Armada › EU rendah'})}}
+ /* --- Dump truck --- */
+ const dts=x.dt||[];
+ if(dts.length){const avg=dts.reduce((s,r)=>s+r[2],0)/dts.length,lim=avg*t.rit_rendah;const low=dts.filter(r=>r[2]<lim).sort((a,b)=>a[2]-b[2]);
+  if(low.length&&low.length/dts.length>=EV.dt_porsi){const by={};low.forEach(r=>{by[r[1]]=(by[r[1]]||0)+1});const tot={};dts.forEach(r=>{tot[r[1]]=(tot[r[1]]||0)+1});const wo=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+   const wr=dts.filter(r=>r[1]===wo[0]);const one=low.filter(r=>r[2]<=1);
+   add('dt','p',{s:5,t:`${low.length} DT di bawah batas ritase (${f1(lim)} rit/DT)`,nm:`${X.esc(wo[0])}: ${wo[1]} dari ${tot[wo[0]]} DT, rata-rata ${f1(wr.reduce((s,r)=>s+r[2],0)/wr.length)} rit/DT.${one.length?` ${one.slice(0,3).map(r=>X.esc(r[0])).join(', ')} hanya ${f0(one[0][2])} rit (${f1(one[0][4])} jam).`:''} Rata-rata armada ${f1(avg)} rit/DT.`,m:`${X.esc(wo[0])} ${wo[1]} dari ${tot[wo[0]]} DT`,r:`Ritase DT di bawah ${fN(t.rit_rendah*100,0)}% rata-rata armada, bila ≥ ${fN(EV.dt_porsi*100,0)}% armada`,q:`Apa penyebab ritase rendah ${X.esc(wo[0])}: antrian loading, BD, atau jam operasi pendek?`,tab:'alat#perhatian',tl:'Alat & Armada › DT ritase rendah'})}
+  const cu=new Map((x.ctu||[]).map(r=>[r[0],r]));const ob={};let N=0,O=0;dts.forEach(r=>{const c=cu.get(r[0]);if(!c)return;const o=ob[r[1]]=ob[r[1]]||{n:0,os:0};o.n+=c[1];o.os+=c[5];N+=c[1];O+=c[5]});
+  if(N&&O/N>EV.os_p){const L=Object.entries(ob).filter(([,v])=>v.n).sort((a,b)=>b[1].os/b[1].n-a[1].os/a[1].n);add('dt','p',{s:10,t:`Over speed ${pc(O/N)} dari ritase`,nm:L.map(([o,v])=>`${X.esc(o)} ${pc(v.os/v.n)}`).join(', ')+'.',m:pc(O/N),r:`Over speed di atas ${fN(EV.os_p*100,0)}% ritase`,q:'Perlu briefing keselamatan dan penegakan batas kecepatan per owner?',tab:'alat#owner',tl:'Alat & Armada › Dump truck'})}}
+ /* --- Jam kerja --- */
+ const JP=((D.cfg.jam_kerja||{}).plan||{})[dk];
+ if(x.jam&&x.jam.cat&&JP&&JP.kerja&&JP.bersih){const c=x.jam.cat;const jf=(c.W||0)+(c.BD||0)+(c.SB||0)+(c.delay||0);const r=jf/JP.bersih;
+  if(Math.abs(r-1)>EV.jam_p)add('jam','p',{s:11,t:`Jam kerja ${X.dlab(dk).split(',')[0]} ${dshort(dk)} ${r>1?'melebihi':'di bawah'} plan`,nm:`Jam di front ${f2(jf)} jam/unit vs plan bersih ${f1(JP.bersih)} jam (${pc(r)}). Breakdown rata-rata ${f2(c.BD)} jam/unit${x.jam.selesai?`, selesai kerja (median) ${x.jam.selesai} vs plan ${JP.selesai||'–'}`:''}.`,m:pc(r),r:`Selisih aktual vs plan bersih > ${fN(EV.jam_p*100,0)}%`,q:r>1?'Apakah pola jam kerja di lapangan berbeda dari plan, atau ada lembur yang belum masuk plan?':'Apa penyebab jam kerja aktual jauh di bawah plan?',tab:'jam',tl:'Jam Kerja › Plan vs aktual'})}
+ /* --- Kadar --- */
+ const pit=(D.pit||[]).filter(r=>r[0]<=dk&&r[3]!=='WASTE');const by={};pit.forEach(r=>{if(!(r[5]>0))return;const k=r[1]?'Front '+r[1]:'Lain';const o=by[k]=by[k]||{t:0,ni:0};o.t+=r[4];o.ni+=r[5]*r[4]});
+ const lowNi=Object.entries(by).map(([k,o])=>({k,t:o.t,ni:o.ni/o.t})).filter(z=>z.ni<t.ni_min).sort((a,b)=>a.ni-b.ni);
+ if(lowNi.length){const z=lowNi[0];const i=FR.indexOf(z.k);const pl=i>=0?D.cfg.plan_kadar.Ni[i]:null;const dd=(D.pit||[]).filter(r=>r[0]===dk&&r[1]&&('Front '+r[1])===z.k&&r[5]>0&&r[5]<t.ni_min);
+  add('kadar',z.ni<EV.ni_k?'k':'p',{s:12,t:lowNi.length===1?`${z.k}: Ni rata-rata ${f2(z.ni)}% (minimum ${f2(t.ni_min)}%)`:`${lowNi.length} front di bawah Ni minimum ${f2(t.ni_min)}%`,nm:lowNi.map(q=>`<b>${q.k}</b> ${f2(q.ni)}% (${f0(q.t)} t)`).join(' · ')+`. ${pl!=null?`Plan Ni ${z.k} ${f2(pl)}%.`:''}${dd.length?` Dome hari ini di ${z.k}: ${dd.map(r=>`${X.esc(String(r[2]).replace(/^FLEET \d+\//,''))} Ni ${f2(r[5])}%`).join(', ')}.`:''}`,m:z.k+' '+f2(z.ni)+'%',r:`Ni tertimbang front (bulan berjalan) di bawah ${f2(t.ni_min)}% (kritis < ${f2(EV.ni_k)}%)`,q:`Perlu penyesuaian blending atau evaluasi model blok ${z.k}?`,tab:'kadar',tl:'Kadar Dome › Per front'})}
+ const wait=(D.pit||[]).filter(r=>r[0]===dk&&!(r[5]>0)&&r[3]!=='WASTE');
+ if(wait.length)add('data','i',{s:22,t:`${wait.length} dome menunggu hasil lab`,nm:wait.map(r=>`${X.esc(r[2])} (${f0(r[4])} t)`).join(', ')+'.',r:'Dome tanpa hasil analisa',q:'Kapan hasil lab dome tersebut keluar?',tab:'kadar',tl:'Kadar Dome'});
+ /* --- QC lab (ROA terbaru) --- */
+ if(ROA&&ROA.reports&&ROA.reports.length){const rp=ROA.reports.slice().sort((a,b)=>(b.lapor||'').localeCompare(a.lapor||''))[0];const PR=ROA.params;const S=rp.std||[];
+  const sub=s=>s.replace(/(\d)/g,m=>'₀₁₂₃₄₅₆₇₈₉'[m]);
+  if(S.length>=2){const fl=[];PR.forEach((p,j)=>{const b=S.map(s=>s.cert[j]?(s.lab[j]-s.cert[j])/s.cert[j]:null);if(b.some(v=>v==null))return;if(Math.min(...S.map(s=>s.cert[j]))<EV.crm_min)return;
+    if((b.every(v=>v>EV.crm_bias)||b.every(v=>v<-EV.crm_bias)))fl.push({p,mn:Math.min(...b),mx:Math.max(...b)})});
+   const ni=PR.indexOf('Ni');const nb=ni>=0?S.map(s=>(s.lab[ni]-s.cert[ni])/s.cert[ni]):[];
+   if(fl.length)add('kadar','p',{s:13,t:`Bias searah pada ${S.length} standar OREAS`,nm:fl.map(f=>`${sub(f.p)} ${sgn(f.mn)} s/d ${sgn(f.mx)}`).join(', ')+'.'+(nb.length?` Ni ${sgn(Math.min(...nb))} s/d ${sgn(Math.max(...nb))}.`:'')+` (${X.esc(rp.no)})`,m:fl.length+' unsur',r:`Selisih > ${fN(EV.crm_bias*100,0)}% ke arah yang sama di semua standar, unsur ≥ ${EV.crm_min}% (toleransi OREAS belum diisi)`,q:`Perlu konfirmasi kalibrasi lab untuk ${fl.map(f=>sub(f.p)).join(', ')}?`,tab:'roa',tl:'Analisa Lab › QC standar'})}
+  const dp=[];(rp.dup||[]).forEach(d=>PR.forEach((p,j)=>{const a=d.ori[j],b=d.dup[j];if(!(a>=EV.crm_min&&b>0))return;const r=Math.abs(a-b)/((a+b)/2);if(r>EV.dup_rpd)dp.push(`${X.esc(d.id)} ${sub(p)} ${fN(r*100,1)}%`)}));
+  if(dp.length)add('kadar','p',{s:14,t:'Duplikat lab tidak konsisten',nm:dp.slice(0,5).join(', ')+'.',r:`Selisih relatif duplikat > ${fN(EV.dup_rpd*100,0)}% (unsur ≥ ${EV.crm_min}%)`,q:'Perlu analisa ulang sampel duplikat tersebut?',tab:'roa',tl:'Analisa Lab › Duplikat'})}
+ /* --- Stok & kualitas data --- */
+ const Lt=D.meta.last||{};const lag=[['Solar','fuel','BBM','solar'],['Daily Report alat','status','alat','alat'],['Ritase','ritase','produksi','ritase'],['Dome','pit','kadar','dome']].filter(([, k])=>Lt[k]&&Lt[k]<dk).map(([n,k,tb])=>({n,d:Lt[k],tb,g:Math.round((new Date(dk)-new Date(Lt[k]))/864e5)}));
+ lag.forEach(z=>add('data','i',{s:21,t:`Data ${z.n.toLowerCase()} baru sampai ${dshort(z.d)}`,nm:`Tertinggal ${z.g} hari dari tanggal terpilih (${dshort(dk)}). Evaluasi ${z.n.toLowerCase()} untuk tanggal ini belum bisa dilakukan.`,r:'Sumber data tertinggal dari tanggal terpilih',q:`Siapa yang mengirim laporan ${z.n.toLowerCase()} yang belum masuk?`,tab:z.tb==='BBM'?'solar':z.tb,tl:z.tb==='BBM'?'BBM':z.n}));
+ const SA=D.cfg.stok_awal||{};const G=D.stok_gerak||{};const anyMv=Object.keys(G).length>0;
+ if(anyMv&&!Object.values(SA).some(v=>+v)){let neg=[];for(const [code,v] of Object.entries(G)){let mi=0,mo=0;for(const [d,q] of Object.entries(v))if(d<=dk){mi+=q[0];mo+=q[2]}if(mi-mo<0)neg.push(`EFO ${code} ${f0(mi-mo)} t`)}
+  add('data','i',{s:23,t:'Stok awal bulan EFO belum diisi',nm:`Neraca buku vs fisik belum bisa dinilai.${neg.length?' Saldo buku negatif: '+neg.join(', ')+'.':''}`,r:'Stok awal = 0 sehingga neraca tidak valid',q:'Mohon isi stok awal tanggal 1 per stockpile.',tab:'stok',tl:'Stok › Neraca'})}
+ out.sort((a,b)=>RK[a.l]-RK[b.l]||a.s-b.s);return out}
+
+let FLT='all',LAST=[];
+function evalT(){const X=A();if(!X||!X.D)return;const dk=X.cur;let F;try{F=evalDay(dk)}catch(e){console.error('evaluasi',e);return}LAST=F;
+ const n=l=>F.filter(z=>z.l===l).length;const bd=$('evBadge');if(bd)bd.textContent=n('k')||'';
+ const sec=$('evBody');if(!sec)return;
+ $('evSub').textContent=`Hal yang perlu dievaluasi, disusun otomatis dari data ${X.dlab(dk)} (seluruh owner). Batas pemicu ada di tab Parameter; data lapangan tidak diubah.`;
+ const worst=g=>{const L=F.filter(z=>z.g===g).map(z=>z.l);return L.includes('k')?'k':L.includes('p')?'p':L.includes('i')?'i':'o'};
+ const card=z=>`<div class="ev-f ${z.l}"><div class="hd"><div class="tt">${z.t}</div><span class="ev-lv ${z.l}">${LV[z.l]}</span></div><div class="nm">${z.nm}</div>${z.x||''}<div class="ev-q">${ic('q')}<span><b>Bahan evaluasi:</b> ${z.q}</span></div><div class="ev-ft"><div class="ev-rule">${ic('rule')}<span>Aturan: ${z.r}</span></div><button class="ev-lk" data-go="${z.tab}">${z.tl} ›</button></div></div>`;
+ const grp=g=>{const L=F.filter(z=>z.g===g);if(!L.length||(FLT!=='all'&&FLT!==g))return '';return `<div><div class="ev-gh">${ic(GRP[g][1])}${GRP[g][0]}<span class="c">${L.length} temuan</span></div><div style="display:grid;gap:10px">${L.map(card).join('')}</div></div>`};
+ const top=F.filter(z=>z.l!=='i').slice(0,5);
+ const ag=(L)=>L.map((z,i)=>`<div class="ev-ag" data-go="eval" data-f="${z.g}"><div class="ev-no ${z.l}">${i+1}</div><div style="min-width:0"><div class="t">${z.t}</div><div class="s">${GRP[z.g][0]}</div></div>${z.m?`<div class="m">${z.m}</div>`:''}</div>`).join('');
+ const rep=(F.rep&&F.rep.rep)||[];const w7=(F.rep&&F.rep.w7)||[];
+ sec.innerHTML=`<div class="ev-sum"><div class="ev-box k"><div class="l">Kritis</div><div class="v">${n('k')}</div><div class="n">perlu dibahas hari ini</div></div><div class="ev-box p"><div class="l">Perhatian</div><div class="v">${n('p')}</div><div class="n">pantau & evaluasi</div></div><div class="ev-box i"><div class="l">Info</div><div class="v">${n('i')}</div><div class="n">data & catatan</div></div>
+  <div class="ev-box a"><div class="l" style="color:var(--ink)">Kondisi per bagian <span class="sub" style="font-weight:500;font-size:12px">· klik untuk menyaring</span></div><div class="ev-area"><button data-flt="all" aria-pressed="${FLT==='all'}">Semua</button>${Object.keys(GRP).map(g=>`<button data-flt="${g}" aria-pressed="${FLT===g}"><i class="ev-d ${worst(g)}"></i>${GRP[g][0]}</button>`).join('')}</div><div class="n" style="margin-top:8px">● merah = ada temuan kritis · oranye = perhatian · biru = info · hijau = aman</div></div></div>
+  <div class="ev-grid"><div class="ev-side">
+   <div class="card" style="padding:16px 18px"><div class="ev-gh" style="margin-bottom:2px">${ic('ev')}Agenda evaluasi hari ini</div><div class="sub" style="font-size:12px;margin:0 0 6px">Temuan teratas, diurutkan dari tingkat & dampaknya</div>${top.length?ag(top):'<div class="ev-ok">Tidak ada temuan kritis atau perhatian.</div>'}</div>
+   <div class="card" style="padding:16px 18px"><div class="ev-gh" style="margin-bottom:2px">${ic('clock')}Sering muncul 7 hari terakhir</div><div class="sub" style="font-size:12px;margin:0 0 6px">Unit breakdown ≥ ${EV.bd_jam} jam${w7.length?` (${X.dshort(w7[0])}–${X.dshort(w7[w7.length-1])})`:''}</div>
+    ${rep.length?`<table class="ev-t"><tr><th>Unit</th><th>Hari BD</th><th>Jam BD</th></tr>${rep.slice(0,10).map(o=>`<tr><td><b>${X.esc(o.u)}</b></td><td class="mono" style="color:${o.n>=w7.length?'var(--kr)':'var(--pe)'};font-weight:700">${o.n}/${w7.length}</td><td class="mono">${X.f1(o.j)}</td></tr>`).join('')}</table>`:'<div class="sub">Tidak ada unit breakdown berulang.</div>'}</div>
+   <div class="card" style="padding:16px 18px"><div class="ev-gh" style="margin-bottom:2px">${ic('bars')}Rekap 7 hari</div><div class="sub" style="font-size:12px;margin:0 0 6px">Jumlah temuan per hari</div><div id="evRekap"></div></div>
+  </div><div class="ev-cols"><div class="ev-col">${grp('prod')}${grp('dt')}${grp('jam')}</div><div class="ev-col">${grp('alat')}${grp('kadar')}${grp('data')}</div></div></div>`;
+ if(!F.length)sec.querySelector('.ev-cols').innerHTML='<div class="card ev-ok">Tidak ada temuan untuk tanggal ini.</div>';
+ rekap(dk);home(F,dk);}
+function rekap(dk){const X=A(),days=X.days();const ix=days.indexOf(dk);const ds=days.slice(Math.max(0,ix-6),ix+1);const R=ds.map(d=>{let F=[];try{F=evalDay(d)}catch(e){}return [d,F.filter(z=>z.l==='k').length,F.filter(z=>z.l==='p').length,F.filter(z=>z.l==='i').length,F]});
+ const html=`<table class="ev-t"><tr><th>Tanggal</th><th>Kritis</th><th>Perhatian</th><th>Info</th></tr>${R.map(r=>`<tr${r[0]===dk?' style="font-weight:800"':''}><td>${X.dlab(r[0]).split(' ').slice(0,3).join(' ')}</td><td class="mono" style="color:var(--kr)">${r[1]}</td><td class="mono" style="color:var(--pe)">${r[2]}</td><td class="mono" style="color:var(--in)">${r[3]}</td></tr>`).join('')}</table>`;
+ const el=$('evRekap');if(el)el.innerHTML=html;
+ // rekap mingguan (di tab Ringkasan Mingguan)
+ const mw=$('wkEval');if(mw){const freq={};R.forEach(r=>r[4].forEach(z=>{if(z.l==='i'||String(z.tab).indexOf('roa')===0)return;const k=z.t.replace(/\d[\d.,]*\s*(t|%|jam|rit\/DT|hari)?/g,'#').replace(/\s+/g,' ');const o=freq[z.g+'|'+k]=freq[z.g+'|'+k]||{g:z.g,t:z.t,l:z.l,n:0};o.n++;if(RK[z.l]<RK[o.l])o.l=z.l;o.t=z.t}));
+  const L=Object.values(freq).sort((a,b)=>b.n-a.n||RK[a.l]-RK[b.l]).slice(0,8);
+  mw.innerHTML=`<h3>Rekap evaluasi otomatis · 7 hari s/d ${X.dlab(dk)}</h3><p class="sub" style="margin:0 0 8px">Temuan yang paling sering muncul (Kritis & Perhatian). Detail harian ada di tab Evaluasi Otomatis.</p>${html}${L.length?`<table class="ev-t" style="margin-top:12px"><tr><th>Temuan (kejadian terakhir)</th><th>Bagian</th><th>Muncul</th></tr>${L.map(o=>`<tr><td class="l"><span class="ev-lv ${o.l}" style="margin-right:6px">${LV[o.l]}</span>${o.t}</td><td class="l">${GRP[o.g][0]}</td><td class="mono"><b>${o.n}</b> / ${R.length} hari</td></tr>`).join('')}</table>`:''}`}}
+function home(F,dk){const el=$('evHome');if(!el)return;const X=A();const n=l=>F.filter(z=>z.l===l).length;const top=F.filter(z=>z.l!=='i').slice(0,4);
+ if(!top.length){el.innerHTML='';return}
+ el.innerHTML=`<div class="card"><div class="hh"><div class="ev-gh" style="margin:0">${ic('ev')}Perlu dievaluasi hari ini</div><div class="lvs"><span class="ev-lv k">${n('k')} Kritis</span><span class="ev-lv p">${n('p')} Perhatian</span><span class="ev-lv i">${n('i')} Info</span><button class="ev-lk" data-go="eval" style="margin-left:6px">Lihat semua (${F.length}) ›</button></div></div><div class="ags">${top.map((z,i)=>`<div class="ev-ag" data-go="eval" data-f="${z.g}"><div class="ev-no ${z.l}">${i+1}</div><div style="min-width:0"><div class="t">${z.t}</div><div class="s">${GRP[z.g][0]}</div></div>${z.m?`<div class="m">${z.m}</div>`:''}</div>`).join('')}</div></div>`}
+function waText(){const X=A();const F=LAST;const n=l=>F.filter(z=>z.l===l).length;const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+ let s=`*Evaluasi Otomatis · ${X.dlab(X.cur)}*\nKritis ${n('k')} · Perhatian ${n('p')} · Info ${n('i')}\n`;
+ ['k','p'].forEach(l=>{const L=F.filter(z=>z.l===l);if(!L.length)return;s+=`\n*${LV[l]}*\n`+L.map((z,i)=>`${i+1}. ${strip(z.t)}${z.m?' ('+strip(z.m)+')':''}\n   ${strip(z.q)}`).join('\n')+'\n'});
+ return s.trim()}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-flt]');if(f&&f.closest('#evBody')){FLT=f.dataset.flt;evalT();return}
+ const g=e.target.closest('[data-go]');if(g&&(g.closest('#evBody')||g.closest('#evHome'))){const t=g.dataset.go;if(g.dataset.f){FLT=g.dataset.f}const [tb,id]=t.split('#');A().setTab(tb,true);if(tb==='eval')evalT();const el=(id&&$(id))||document.querySelector(`.tabpane[data-tab="${tb}"]:not(.off)`);if(el){const nav=document.querySelector('.tabbar');const y=el.getBoundingClientRect().top+scrollY-(nav?nav.offsetHeight:0)-8;scrollTo({top:Math.max(0,y),behavior:'smooth'})}return}
+ if(e.target.closest('#evCopy')){const s=waText();const done=()=>{const b=$('evCopy');const o=b.innerHTML;b.innerHTML='Tersalin ✓';setTimeout(()=>b.innerHTML=o,1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,()=>fb(s,done));else fb(s,done)}});
+function fb(s,done){const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+/* kartu aturan di tab Parameter */
+function prm(){const el=$('evPrm');if(!el||!A().D)return;const t=A().T();const p=v=>fN(v*100,0)+'%';
+ const R=[['Produksi','Aktual front vs plan harian','< '+p(EV.prod_p),'0 t padahal ada plan'],['Produksi','Aktual tanpa plan / di atas '+p(EV.prod_hi)+' plan','Info','–'],['Produksi','Kumulatif bulan vs plan s/d tanggal','< '+p(EV.mtd_p),'< '+p(EV.mtd_k)],['Alat berat','PA vs target','< '+p(t.PA),'< '+p(EV.pa_k)],['Alat berat','EU saat PA tercapai','< '+p(t.EU),'–'],['Alat berat','BD ≥ '+EV.bd_jam+' jam berulang (7 hari)','≥ '+EV.bd_hari_p+' hari','7 dari 7 hari'],['Dump truck','Ritase vs rata-rata armada (bila ≥ '+p(EV.dt_porsi)+' armada)','< '+p(t.rit_rendah),'–'],['Dump truck','Over speed dari ritase','> '+p(EV.os_p),'–'],['Jam kerja','Selisih jam di front vs plan bersih','> '+p(EV.jam_p),'–'],['Kadar','Ni tertimbang front (bulan berjalan)','< '+fN(t.ni_min,2)+'%','< '+fN(EV.ni_k,2)+'%'],['QC lab','Selisih CRM vs sertifikat, searah di semua standar (unsur ≥ '+EV.crm_min+'%)','> '+p(EV.crm_bias),'toleransi OREAS*'],['QC lab','Selisih relatif duplikat (unsur ≥ '+EV.crm_min+'%)','> '+p(EV.dup_rpd),'–'],['Data','Data tertinggal, stok awal kosong, dome tanpa hasil lab','Info','–']];
+ el.innerHTML=`<h3 style="margin-bottom:6px">Evaluasi otomatis</h3><p class="sub" style="margin:0 0 8px">Batas pemicu temuan di tab Evaluasi Otomatis. Target PA, EU, ritase rendah dan Ni minimum mengikuti parameter yang sudah ada. Evaluasi hanya membaca data; tidak ada data lapangan yang diubah.</p><table class="ev-t"><tr><th>Bagian</th><th class="l">Pemicu</th><th>Perhatian</th><th>Kritis</th></tr>${R.map(r=>`<tr><td><b>${r[0]}</b></td><td class="l" style="white-space:normal">${r[1]}</td><td class="mono" style="color:${r[2]==='Info'?'var(--in)':'var(--pe)'}">${r[2]}</td><td class="mono" style="color:var(--kr)">${r[3]}</td></tr>`).join('')}</table><p class="sub" style="font-size:12px;margin:8px 0 0">Urutan agenda: tingkat (Kritis → Perhatian), lalu dampak. Dihitung ulang setiap data diperbarui (22.00) dan saat tanggal di atas diganti. * Batas toleransi OREAS menunggu data sertifikat; sementara selisih CRM maksimal "Perhatian".</p>`}
+window.evalT=()=>{evalT();prm()};
+if(A().D)window.evalT();
+})();
+</script>
+
 <script>
 (function(){const U=/^(.*?\d[\d.,]*)\s+([A-Za-z%][A-Za-z%\/ .]*)$/;
 function fit(){document.querySelectorAll('.kpi .v').forEach(v=>{
