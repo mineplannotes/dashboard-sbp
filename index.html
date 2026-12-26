@@ -187,8 +187,11 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 .bgd summary{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;cursor:pointer;list-style:none;min-height:28px}.bgd summary::-webkit-details-marker{display:none}.bgd .chev{display:inline-block;transition:transform .15s;color:var(--mut)}.bgd[open] .chev{transform:rotate(90deg)}
 </style>
 <style id="sticky">
-.scroll:has(table){max-height:min(72vh,680px);overflow:auto}
-@media(max-width:600px){.scroll:has(table){max-height:62vh}}
+:root{--navh:110px}
+.tabbar{z-index:40}
+.scroll:has(table){max-height:min(680px,calc(100dvh - var(--navh) - 24px));overflow:auto;overscroll-behavior:contain}
+@media(max-width:600px){.scroll:has(table){max-height:min(75vh,calc(100dvh - var(--navh) - 16px))}}
+.scroll.stk-v{touch-action:pan-x pinch-zoom}
 .scroll table th{position:static}
 .scroll table .stk-h{position:sticky;z-index:3;background:var(--card);box-shadow:inset 0 -1px 0 var(--line)}
 .scroll table .stk-c{position:sticky;z-index:2;background:var(--card)}
@@ -198,19 +201,25 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 .scroll td[colspan]>.gl{position:sticky;left:16px;display:inline-block}
 .scroll:not(.card)>p,.scroll:not(.card)>.note,.scroll:not(.card)>.sub,.scroll:not(.card)>div:not(:has(table)){position:sticky;left:0}
 .card.scroll{padding:0;background-color:var(--card)}
-.card.scroll>.stk-t,.card.scroll>.stk-b{position:sticky;left:0;z-index:6;background:var(--card);margin:0;padding-left:16px;padding-right:16px}
-.card.scroll>h3.stk-t:first-child{padding-top:16px;padding-bottom:8px}
-.card.scroll>.stk-t:not(h3){padding-bottom:8px}
-.card.scroll>.stk-b{padding-top:8px;padding-bottom:12px}
+/* judul, keterangan, catatan di dalam kartu tabel: selalu ada jarak dari tepi kartu (tidak bergantung JS) */
+.card.scroll>:not(table){position:sticky;left:0;z-index:6;background:var(--card);margin:0;padding-left:18px;padding-right:18px}
+.card.scroll>h3:first-child,.card.scroll>h2:first-child{padding-top:18px;padding-bottom:8px}
+.card.scroll>:not(table):not(h3):not(h2){padding-top:2px;padding-bottom:8px}
+.card.scroll>table:first-child{margin-top:6px}
+.card.scroll>table~:not(table){padding-top:8px;padding-bottom:12px}
 .card.scroll>table:last-child{margin-bottom:10px}
-.card.scroll>table tr>:first-child{padding-left:16px}.card.scroll>table tr>:last-child{padding-right:16px}
+.card.scroll>table tr>:first-child{padding-left:18px}.card.scroll>table tr>:last-child{padding-right:18px}
 .card.scroll>table td[colspan]:first-child{padding-left:0}
+.card.scroll>table td[colspan]:first-child>.gl{left:18px;padding-left:0}
 </style>
 <script>
 (function(){
 const num=s=>/^[\s\-–—\d.,%()+]*$/.test(s);
 function grid(t){const occ=[],res=[];[...t.rows].forEach((r,ri)=>{occ[ri]=occ[ri]||[];let c=0;[...r.cells].forEach(cell=>{while(occ[ri][c])c++;const cs=cell.colSpan||1,rs=cell.rowSpan||1;res.push({cell,ri,c,cs});for(let a=0;a<rs;a++){occ[ri+a]=occ[ri+a]||[];for(let b=0;b<cs;b++)occ[ri+a][c+b]=1}c+=cs})});return res}
-function lay(){document.querySelectorAll('.scroll').forEach(sc=>{const T=[...sc.querySelectorAll('table')],t=T[0];if(!t||!sc.offsetParent)return;let top=0;
+function prep(sc){sc.querySelectorAll('table>caption').forEach(c=>{const p=document.createElement('p');p.className=c.className||'sub';p.innerHTML=c.innerHTML;c.parentElement.before(p);c.remove()});
+ sc.querySelectorAll('table').forEach(t=>{const tb=t.tBodies[t.tBodies.length-1];const r=tb&&tb.rows[tb.rows.length-1];if(r&&r.cells.length===1&&r.cells[0].colSpan>1&&/^\s*(…|\.\.\.|catatan|\*)/i.test(r.textContent)){const p=document.createElement('p');p.className='sub stk-note';p.innerHTML=r.cells[0].innerHTML;t.after(p);r.remove()}})}
+function lay(){const nv=document.querySelector('.tabbar');if(nv)document.documentElement.style.setProperty('--navh',Math.round(nv.getBoundingClientRect().height)+'px');
+ document.querySelectorAll('.scroll').forEach(sc=>{if(sc.querySelector('table>caption')||sc.querySelector('table'))prep(sc);const T=[...sc.querySelectorAll('table')],t=T[0];if(!t||!sc.offsetParent)return;sc.classList.toggle('stk-v',sc.scrollHeight>sc.clientHeight+1);let top=0;
  if(sc.classList.contains('card')){const kids=[...sc.children],ti=kids.findIndex(k=>k===t||k.contains(t));
   kids.forEach((k,i)=>{k.classList.toggle('stk-t',i<ti);k.classList.toggle('stk-b',i>ti);if(i<ti){k.style.top=top+'px';top+=k.offsetHeight}else k.style.top=''});
   let bot=0;for(let i=kids.length-1;i>ti;i--){kids[i].style.bottom=bot+'px';bot+=kids[i].offsetHeight}}
@@ -223,13 +232,45 @@ function lay(){document.querySelectorAll('.scroll').forEach(sc=>{const T=[...sc.
  const GR=grid(t),WC=Math.max(0,...GR.map(g=>g.c+g.cs));GR.forEach(({cell,ri,c,cs})=>{const h=hdr.has(ri);cell.classList.toggle('stk-h',h);cell.style.top=h?hTop[ri]+'px':'';
   const k=c<n&&!(c===0&&cs>=WC&&WC>1);cell.classList.toggle('stk-c',k);cell.classList.toggle('stk-edge',k&&c+cs>=n);cell.style.left=k?L[c]+'px':''})});})}
 let tm;const go=()=>{clearTimeout(tm);tm=setTimeout(lay,60)};window.stkLay=go;
-new MutationObserver(m=>{if(m.some(x=>x.type==='childList'))go()}).observe(document.documentElement,{childList:true,subtree:true});
-addEventListener('resize',go);addEventListener('hashchange',go);document.addEventListener('toggle',go,true);addEventListener('load',go);go();
-const edge=(sc,d)=>(d<0&&sc.scrollTop<=0)||(d>0&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1);let st=null;
-document.addEventListener('touchstart',e=>{const sc=e.target.closest&&e.target.closest('.scroll');st=sc&&sc.scrollHeight>sc.clientHeight+1&&e.touches.length===1?{sc,x:e.touches[0].clientX,y:e.touches[0].clientY,ax:null}:null},{passive:true});
-document.addEventListener('touchmove',e=>{if(!st)return;const x=e.touches[0].clientX,y=e.touches[0].clientY,dx=st.x-x,dy=st.y-y;if(st.ax===null){if(Math.abs(dx)+Math.abs(dy)<6)return;st.ax=Math.abs(dy)>=Math.abs(dx)?'y':'x'}if(st.ax!=='y')return;st.x=x;st.y=y;if(edge(st.sc,dy)){scrollBy(0,dy);e.preventDefault()}},{passive:false});
-document.addEventListener('touchend',()=>{st=null},{passive:true});
-document.addEventListener('wheel',e=>{const sc=e.target.closest&&e.target.closest('.scroll');if(!sc||sc.scrollHeight<=sc.clientHeight+1||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(edge(sc,e.deltaY)){scrollBy(0,e.deltaY);e.preventDefault()}},{passive:false});
+// tata ulang saat isi berubah, saat tab/kelompok berganti (atribut hidden), dan saat detail dibuka
+new MutationObserver(m=>{if(m.some(x=>x.type==='childList'||x.attributeName==='hidden'||x.attributeName==='open'))go()}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','open']});
+addEventListener('resize',go);addEventListener('hashchange',go);document.addEventListener('toggle',go,true);addEventListener('load',go);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tabbar button,#grpbar button,.tabs button,summary'))go()},true);
+if('ResizeObserver'in window){const ro=new ResizeObserver(go);const obs=()=>document.querySelectorAll('.scroll').forEach(s=>{if(!s._ro){s._ro=1;ro.observe(s)}});obs();new MutationObserver(obs).observe(document.body,{childList:true,subtree:true})}
+go();
+/* ===== scroll halus: tabel ↔ halaman tanpa jeda =====
+   Turun: halaman digeser dulu sampai judul kartu tepat di bawah menu (judul & kolom selalu terlihat),
+   lalu isi tabel, lalu halaman. Naik: kebalikannya. */
+const GAP=8;
+const navB=()=>{const nv=document.querySelector('.tabbar');return nv?Math.max(0,nv.getBoundingClientRect().bottom):0};
+const pageBy=d=>{const y=scrollY;window.scrollTo({top:y+d,behavior:'instant'});return scrollY-y};
+function dist(sc,d){if(!d)return 0;const a=sc.getBoundingClientRect().top-navB()-GAP;let used=0;
+ if(d>0){if(a>.5){const m=pageBy(Math.min(d,a));d-=m;used+=m}
+  if(d>0){const room=sc.scrollHeight-sc.clientHeight-sc.scrollTop,s=Math.min(d,Math.max(0,room));if(s>0){sc.scrollTop+=s;d-=s;used+=s}}
+  if(d>0)used+=pageBy(d)}
+ else{if(a<-.5){const m=pageBy(Math.max(d,a));d-=m;used+=m}
+  if(d<0){const s=Math.max(d,-sc.scrollTop);if(s<0){sc.scrollTop+=s;d-=s;used+=s}}
+  if(d<0)used+=pageBy(d)}
+ return used}
+const vs=t=>{const sc=t&&t.closest&&t.closest('.scroll');return sc&&sc.scrollHeight>sc.clientHeight+1?sc:null};
+// roda mouse / touchpad
+let wq=0,wsc=null,wraf=0;
+function wstep(){const st=Math.abs(wq)<1?wq:wq*.28;wq-=st;dist(wsc,st);wraf=Math.abs(wq)>.5?requestAnimationFrame(wstep):0;if(!wraf)wq=0}
+document.addEventListener('wheel',e=>{if(e.ctrlKey)return;const sc=vs(e.target);if(!sc||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();
+ let d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+ if(Math.abs(d)<50&&!wraf){dist(sc,d);return}            // touchpad: langsung ikut jari
+ if(wsc!==sc){wq=0}wsc=sc;wq+=d;if(!wraf)wraf=requestAnimationFrame(wstep)},{passive:false});
+// sentuh (HP/tablet)
+let ts=null,fl=0;
+document.addEventListener('touchstart',e=>{cancelAnimationFrame(fl);fl=0;if(wraf){cancelAnimationFrame(wraf);wraf=0;wq=0}
+ const sc=e.touches.length===1?vs(e.target):null;ts=sc?{sc,x:e.touches[0].clientX,y:e.touches[0].clientY,ax:null,v:0,t:performance.now()}:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(!ts)return;const x=e.touches[0].clientX,y=e.touches[0].clientY,dx=ts.x-x,dy=ts.y-y;
+ if(ts.ax===null){if(Math.abs(dx)+Math.abs(dy)<5)return;ts.ax=Math.abs(dy)>=Math.abs(dx)?'y':'x'}
+ if(ts.ax!=='y'){return}
+ if(e.cancelable)e.preventDefault();const now=performance.now(),dt=Math.max(1,now-ts.t);dist(ts.sc,dy);ts.v=.8*(dy/dt)+.2*ts.v;ts.t=now;ts.x=x;ts.y=y},{passive:false});
+document.addEventListener('touchend',()=>{if(!ts)return;const sc=ts.sc;let v=ts.ax==='y'&&performance.now()-ts.t<80?ts.v:0;ts=null;if(Math.abs(v)<.05)return;
+ let last=performance.now();const step=now=>{const dt=Math.min(32,now-last);last=now;dist(sc,v*dt);v*=Math.pow(.95,dt/16);fl=Math.abs(v)>.02?requestAnimationFrame(step):0};fl=requestAnimationFrame(step)},{passive:true});
+document.addEventListener('touchcancel',()=>{ts=null},{passive:true});
 })();
 </script>
 
