@@ -1,5 +1,5 @@
 /* Dashboard Lapangan SBP – service worker: offline dengan data terakhir */
-const V = 'sbp-v21';
+const V = 'sbp-v22';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'img/logo_mageta.png', 'img/logo_sbp.png',
   'img/icon-mri-l-192.png', 'img/icon-mri-l-512.png', 'img/icon-mri-l-180.png', 'img/icon-mri-xa-192.png', 'img/icon-mri-xa-512.png', 'img/splash-mark.png', 'img/splash-text.png'];
 const DATA = ['data.json', 'rencana.json'];
