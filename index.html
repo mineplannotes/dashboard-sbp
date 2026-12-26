@@ -187,7 +187,7 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 .bgd summary{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;cursor:pointer;list-style:none;min-height:28px}.bgd summary::-webkit-details-marker{display:none}.bgd .chev{display:inline-block;transition:transform .15s;color:var(--mut)}.bgd[open] .chev{transform:rotate(90deg)}
 </style>
 <nav class="tabbar" aria-label="Bagian dashboard"><div class="wrap" role="tablist" id="tabbar">
- <button role="tab" data-t="rencana">Rencana</button><button role="tab" data-t="kesiapan">Kesiapan</button><button role="tab" data-t="mingguan">Mingguan</button><button role="tab" data-t="produksi">Produksi</button><button role="tab" data-t="barging">Barging</button><button role="tab" data-t="stok">Stok</button><button role="tab" data-t="alat">Alat &amp; DT</button><button role="tab" data-t="solar">Solar</button><button role="tab" data-t="kadar">Kadar</button><button role="tab" data-t="jam">Jam Kerja</button><button role="tab" data-t="kalk">Kalkulator</button><button role="tab" data-t="parameter">Parameter</button>
+ <button role="tab" data-t="rencana">Rencana</button><button role="tab" data-t="kesiapan">Kesiapan</button><button role="tab" data-t="mingguan">Mingguan</button><button role="tab" data-t="produksi">Produksi</button><button role="tab" data-t="barging">Barging</button><button role="tab" data-t="stok">Stok</button><button role="tab" data-t="alat">Alat &amp; DT</button><button role="tab" data-t="solar">Solar</button><button role="tab" data-t="kadar">Kadar</button><button role="tab" data-t="roa">ROA Lab</button><button role="tab" data-t="jam">Jam Kerja</button><button role="tab" data-t="kalk">Kalkulator</button><button role="tab" data-t="parameter">Parameter</button>
 </div></nav>
 
 <style>.rh-al{border-left:5px solid var(--red);background:var(--ld4)}.rh-al p{margin:4px 0;font-size:13.5px}
@@ -345,6 +345,72 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
  <h3 style="margin:22px 0 4px">Detail dome per front</h3><p class="sub">Klik nama front untuk membuka seluruh dome bulan berjalan s/d tanggal terpilih beserta kadar per grade.</p>
  <div id="kadDet"></div>
 </section>
+
+<section class="sec wrap tabpane" data-tab="roa" id="roa">
+ <h2>Hasil Analisa Laboratorium (ROA)</h2><p class="sub">Report of Analysis dari laboratorium, ditampilkan apa adanya sesuai laporan. Diperbarui setiap ROA baru masuk.</p>
+ <div class="rbar"><label><span>Nomor ROA</span><select id="roaSel"></select></label><div id="roaMeta" class="rmeta"></div></div>
+ <div id="roaBody"></div>
+</section>
+<style>
+#roa .rbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:6px 0 14px}
+#roa .rbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+#roa .rbar select{min-height:40px;font-size:15px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--bg);color:var(--ink);max-width:100%}
+#roa .rmeta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut)}#roa .rmeta b{color:var(--ink);font-weight:600}
+#roa .rk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-bottom:14px}
+#roa .rk .c{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card,rgba(127,127,127,.04));position:relative;overflow:hidden}
+#roa .rk .c:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gc)}
+#roa .rk .t{font-size:12.5px;color:var(--mut);margin-bottom:6px}#roa .rk .v{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:26px;font-weight:700;color:var(--ink)}
+#roa .rk .v small{font-size:13px;color:var(--mut);font-family:inherit;font-weight:600}#roa .rk .d{font-size:12px;color:var(--mut);margin-top:4px}
+#roa .rgrid{display:grid;gap:14px;grid-template-columns:1fr}#roa .rgrid .card.sm{max-width:640px}
+#roa table td,#roa table th{font-variant-numeric:tabular-nums}
+#roa .grp td{background:rgba(127,127,127,.08);font-weight:700;text-align:left;font-size:12.5px}
+#roa .grp td i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--gc)}
+#roa td.id{text-align:left;white-space:nowrap}#roa td.mx{font-weight:700;color:var(--ink);box-shadow:inset 0 -2px 0 var(--gc)}
+#roa .avg td{font-style:italic;color:var(--mut);border-top:1px dashed var(--line)}
+#roa .qcs{margin-top:22px}#roa .qcs h3{margin:0 0 4px}
+#roa .neg{color:var(--down)}#roa .pos{color:var(--blue-t,#4dabf7)}
+#roa .ok{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:7px;background:rgba(64,192,87,.14);color:var(--up);border:1px solid rgba(64,192,87,.35)}
+#roa .bad{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:7px;background:rgba(255,92,92,.14);color:var(--down);border:1px solid rgba(255,92,92,.35)}
+#roa .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:6px}#roa .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#roa svg text{font-size:11px}#roa .note{font-size:12px;color:var(--mut);margin-top:6px}
+</style>
+<script>
+(function(){const $=i=>document.getElementById(i);let R=null;
+const PL=['Ni','Fe','Co','MgO','SiO₂','CaO','Al₂O₃','Cr₂O₃','MnO'];
+const GR=[{k:'dome',n:'Dome',c:'#f07c1b',t:/\b(SM\s*DM|DOME)\b/i},{k:'sl',n:'Stockpile · Jetty',c:'#4dabf7',t:/\/\s*SL\b|\bSL\s*\d/i},{k:'sc',n:'Sampel channel',c:'#69db7c',t:/\bSC\b/i},{k:'lain',n:'Lainnya',c:'#adb5bd',t:/./}];
+const grp=id=>GR.find(g=>g.t.test(id));
+const f2=v=>v==null||isNaN(v)?'–':Number(v).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f1=v=>Number(v).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=d=>new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function chart(S){const W=760,H=250,m={l:58,r:8,t:14,b:88},n=S.length,bw=(W-m.l-m.r)/n,mx=Math.max(...S.map(s=>s.v[0]))*1.15,Y=v=>H-m.b-(v/mx)*(H-m.t-m.b);
+ let g='';for(let t=0;t<=mx;t+=0.5){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l-5}" y="${Y(t)+4}" text-anchor="end" style="fill:var(--mut)">${f1(t)}</text>`}
+ S.forEach((s,i)=>{const x=m.l+i*bw+bw*.15,w=bw*.7,c=grp(s.id).c,y=Y(s.v[0]);g+=`<rect x="${x}" y="${y}" width="${w}" height="${H-m.b-y}" rx="3" fill="${c}"><title>${esc(s.id)}: Ni ${f2(s.v[0])}%</title></rect><text x="${x+w/2}" y="${y-4}" text-anchor="middle" style="fill:var(--ink);font-size:10px">${f2(s.v[0])}</text><text transform="translate(${x+w/2},${H-m.b+8}) rotate(-55)" text-anchor="end" style="fill:var(--mut);font-size:10px">${esc(s.id)}</text>`});
+ return `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:680px" role="img" aria-label="Kadar Ni per sampel">${g}</svg></div>`}
+function draw(){const r=R.reports.find(x=>x.no===$('roaSel').value)||R.reports[0];
+ const an=r.analisa||[];$('roaMeta').innerHTML=`<span>Analisa <b>${an.length>1?dt(an[0])+' – '+dt(an[an.length-1]):dt(an[0])}</b></span><span>Laporan <b>${dt(r.lapor)}</b></span><span>Sampel <b>${r.samples.length}</b></span><span>Analis <b>${esc((r.analis||[]).join(', '))}</b></span>`;
+ const S=r.samples,G=GR.map(g=>({...g,s:S.filter(x=>grp(x.id)===g)})).filter(g=>g.s.length);
+ let h='<div class="rk">'+G.map(g=>{const ni=g.s.map(x=>x.v[0]);return`<div class="c" style="--gc:${g.c}"><div class="t">${g.n} · ${g.s.length} sampel</div><div class="v">${f2(avg(ni))}<small> % Ni rata-rata</small></div><div class="d">Ni ${f2(Math.min(...ni))} – ${f2(Math.max(...ni))} · Fe ${f2(avg(g.s.map(x=>x.v[1])))} · S/M ${f2(avg(g.s.map(x=>x.sm)))}</div></div>`}).join('')+'</div>';
+ h+=`<div class="card"><h3>Kadar Ni per sampel</h3>${chart(G.flatMap(g=>g.s))}<div class="lg">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}</span>`).join('')}</div></div>`;
+ const th=`<tr><th style="text-align:left">Sample ID</th>${PL.map(p=>`<th class="n">${p}</th>`).join('')}<th class="n">S/M</th><th class="n">MC</th></tr>`;
+ let tb='';G.forEach(g=>{const mxNi=Math.max(...g.s.map(x=>x.v[0]));tb+=`<tr class="grp" style="--gc:${g.c}"><td colspan="12"><i></i>${g.n} (${g.s.length})</td></tr>`;
+  g.s.forEach(x=>{tb+=`<tr style="--gc:${g.c}"><td class="id">${esc(x.id)}</td>${x.v.map((v,i)=>`<td class="n${i===0&&v===mxNi&&g.s.length>1?' mx':''}">${f2(v)}</td>`).join('')}<td class="n">${f2(x.sm)}</td><td class="n">${x.mc==null?'–':f2(x.mc)}</td></tr>`});
+  if(g.s.length>1)tb+=`<tr class="avg"><td class="id">Rata-rata ${g.n.toLowerCase()}</td>${PL.map((p,i)=>`<td class="n">${f2(avg(g.s.map(x=>x.v[i])))}</td>`).join('')}<td class="n">${f2(avg(g.s.map(x=>x.sm)))}</td><td class="n">–</td></tr>`});
+ h+=`<div class="card scroll" style="margin-top:14px"><h3>Hasil analisa per sampel (%)</h3><table>${th}${tb}</table><div class="note">S/M = SiO₂ ÷ MgO · MC = moisture content · rata-rata = rata-rata sederhana per kelompok (tanpa bobot tonase) · garis bawah = Ni tertinggi di kelompoknya.</div></div>`;
+ // QC
+ h+=`<div class="qcs"><h3>Quality Control Laboratorium</h3><p class="sub">Uji standar, duplikat dan screening dari laporan yang sama, untuk memantau akurasi dan presisi laboratorium.</p><div class="rgrid">`;
+ const dq=(a,b)=>{const d=b-a,p=a?d/a*100:0;return`<td class="n ${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${f2(d)}<div style="font-size:10.5px">${p>0?'+':''}${f1(p)}%</div></td>`};
+ h+=`<div class="card scroll"><h3>1. Standar (CRM OREAS)</h3><table><tr><th style="text-align:left">Standar</th><th></th>${PL.map(p=>`<th class="n">${p}</th>`).join('')}</tr>${r.std.map(x=>`<tr><td class="id" rowspan="3"><b>${esc(x.id)}</b></td><td class="id">Sertifikat</td>${x.cert.map(v=>`<td class="n">${f2(v)}</td>`).join('')}</tr><tr><td class="id">Hasil lab</td>${x.lab.map(v=>`<td class="n">${f2(v)}</td>`).join('')}</tr><tr><td class="id" style="color:var(--mut)">Selisih</td>${x.cert.map((c,i)=>dq(c,x.lab[i])).join('')}</tr>`).join('')}</table><div class="note">Selisih = hasil lab − nilai sertifikat (dan persennya terhadap nilai sertifikat).</div></div>`;
+ h+=`<div class="card scroll"><h3>2. Duplikat</h3><table><tr><th style="text-align:left">Uji</th><th></th>${PL.map(p=>`<th class="n">${p}</th>`).join('')}</tr>${r.dup.map(x=>`<tr><td class="id" rowspan="4"><b>${esc(x.id)}</b></td><td class="id">Original</td>${x.ori.map(v=>`<td class="n">${f2(v)}</td>`).join('')}</tr><tr><td class="id">Duplicate</td>${x.dup.map(v=>`<td class="n">${f2(v)}</td>`).join('')}</tr><tr><td class="id">Pulp dup.</td>${x.pulp.map(v=>`<td class="n">${f2(v)}</td>`).join('')}</tr><tr><td class="id" style="color:var(--mut)">Selisih maks.</td>${x.ori.map((o,i)=>{const d=Math.max(Math.abs(x.dup[i]-o),Math.abs(x.pulp[i]-o));return`<td class="n" style="color:var(--mut)">${f2(d)}</td>`}).join('')}</tr>`).join('')}</table><div class="note">Selisih maks. = selisih terbesar duplicate / pulp duplicate terhadap original.</div></div>`;
+ const sc=r.scr;h+=`<div class="card scroll sm"><h3>3. Screening</h3><table><tr><th style="text-align:left">Sampel</th><th class="n">Berat (g)</th><th class="n">Crude (g)</th><th class="n">% Crude</th><th class="n">Batas</th><th class="n">Status</th></tr>${sc.rows.map(x=>`<tr><td class="id">${esc(x.id)}</td><td class="n">${f2(x.w)}</td><td class="n">${f2(x.crude)}</td><td class="n">${f2(x.pct)}%</td><td class="n">${f1(sc.limit)}%</td><td class="n">${x.pct<=sc.limit?'<span class="ok">Dalam batas</span>':'<span class="bad">Melebihi</span>'}</td></tr>`).join('')}</table></div>`;
+ h+='</div></div>';
+ $('roaBody').innerHTML=h}
+function boot(d){R=d;if(!R||!R.reports||!R.reports.length){$('roaBody').innerHTML='<p class="sub">Belum ada ROA.</p>';return}
+ R.reports.sort((a,b)=>(b.lapor+b.no).localeCompare(a.lapor+a.no));$('roaSel').innerHTML=R.reports.map(r=>`<option value="${esc(r.no)}">${esc(r.no)} · ${dt(r.lapor)}</option>`).join('');$('roaSel').onchange=draw;draw()}
+fetch('roa.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(boot).catch(()=>{$('roaBody').innerHTML='<p class="sub">Data ROA belum dapat dimuat.</p>'});
+})();
+</script>
 
 <style>
 .kgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
@@ -517,6 +583,16 @@ h2{border-left:5px solid var(--lime);padding-left:10px}
    <dt>Match factor</dt><dd>(Jumlah DT × waktu muat) ÷ (jumlah exca × CT DT); ideal ≈ 1</dd>
    <dt>Tonase dome</dt><dd>Increment × ton/increment × SF</dd>
    <dt>Blending</dt><dd>Rata-rata kadar tertimbang tonase</dd>
+  </dl></div>
+  <div class="card"><h3 style="margin-bottom:10px">ROA laboratorium</h3><dl>
+   <dt>Sumber</dt><dd>Report of Analysis (ROA) Laboratorium PT Sumber Bumi Putera; angka disalin apa adanya dari PDF laporan, setiap ROA baru ditambahkan tanpa menghapus yang lama</dd>
+   <dt>Kelompok sampel</dt><dd>Dibaca dari Sample ID: "SM DM"/"DOME" = dome · "/ SL" = stockpile, jetty, IRA · "SC" = sampel channel</dd>
+   <dt>Rata-rata kelompok</dt><dd>Rata-rata sederhana kadar sampel dalam kelompok (tanpa bobot tonase)</dd>
+   <dt>S/M</dt><dd>Rasio SiO₂ ÷ MgO sesuai laporan lab</dd>
+   <dt>MC</dt><dd>Moisture content (kadar air); "–" bila tidak dianalisa</dd>
+   <dt>Uji standar</dt><dd>Material acuan bersertifikat (CRM OREAS); selisih = hasil lab − nilai sertifikat, dalam angka dan persen terhadap nilai sertifikat</dd>
+   <dt>Uji duplikat</dt><dd>Sampel yang sama dianalisa ulang (duplicate dan pulp duplicate); selisih maks. = selisih terbesar terhadap hasil original</dd>
+   <dt>Screening</dt><dd>% crude = berat crude ÷ berat sampel; dibandingkan batas toleransi pada laporan (5%)</dd>
   </dl></div>
   <div class="card"><h3 style="margin-bottom:10px">Kesiapan unit pagi</h3><dl>
    <dt>Laporan PJO</dt><dd>Diisi PJO owner/vendor melalui formulir sebelum aktivitas; satu laporan per owner per jenis unit per hari</dd>
