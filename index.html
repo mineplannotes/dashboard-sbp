@@ -186,6 +186,15 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 .tabpane.off{display:none}
 .bgd summary{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;cursor:pointer;list-style:none;min-height:28px}.bgd summary::-webkit-details-marker{display:none}.bgd .chev{display:inline-block;transition:transform .15s;color:var(--mut)}.bgd[open] .chev{transform:rotate(90deg)}
 </style>
+<style id="sticky">
+.scroll:has(table){max-height:min(72vh,680px);overflow:auto;overscroll-behavior:contain}
+.scroll table th{position:sticky;top:0;z-index:3;background:var(--card);box-shadow:inset 0 -1px 0 var(--line)}
+.card.scroll{padding-top:0;background-color:var(--card)}.card.scroll>h3:first-child{position:sticky;top:0;left:0;z-index:5;background:var(--card);margin:0;padding:16px 0 8px;box-shadow:16px 0 0 var(--card),-16px 0 0 var(--card)}.card.scroll>h3:first-child+table th,.card.scroll>h3:first-child+.s+table th{top:41px}
+.scroll table tr>td:first-child,.scroll table tr>th:first-child{position:sticky;left:0;z-index:2;background:var(--card)}
+.scroll table tr>th:first-child{z-index:4}
+.scroll table tr.kdet>td:first-child{position:static}
+.scroll td[colspan]>.gl{position:sticky;left:8px;display:inline-block}.card.scroll>.note,.card.scroll>.sub,.card.scroll>p{position:sticky;left:0}
+</style>
 <style id="grpcss">
 .grpbar{display:flex;gap:8px;padding-top:10px;padding-bottom:2px;overflow-x:auto;scrollbar-width:none}.grpbar::-webkit-scrollbar{display:none}
 .grpbar button{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
@@ -405,7 +414,7 @@ function draw(){const r=R.reports.find(x=>x.no===$('roaSel').value)||R.reports[0
  let h='<div class="rk">'+G.map(g=>{const ni=g.s.map(x=>x.v[0]);return`<div class="c" style="--gc:${g.c}"><div class="t">${g.n} · ${g.s.length} sampel</div><div class="v">${f2(avg(ni))}<small> % Ni rata-rata</small></div><div class="d">Ni ${f2(Math.min(...ni))} – ${f2(Math.max(...ni))} · Fe ${f2(avg(g.s.map(x=>x.v[1])))} · S/M ${f2(avg(g.s.map(x=>x.sm)))}</div></div>`}).join('')+'</div>';
  h+=`<div class="card"><h3>Kadar Ni per sampel</h3>${chart(G.flatMap(g=>g.s))}<div class="lg">${G.map(g=>`<span><i style="background:${g.c}"></i>${g.n}</span>`).join('')}</div></div>`;
  const th=`<tr><th style="text-align:left">Sample ID</th>${PL.map(p=>`<th class="n">${p}</th>`).join('')}<th class="n">S/M</th><th class="n">MC</th></tr>`;
- let tb='';G.forEach(g=>{const mxNi=Math.max(...g.s.map(x=>x.v[0]));tb+=`<tr class="grp" style="--gc:${g.c}"><td colspan="12"><i></i>${g.n} (${g.s.length})</td></tr>`;
+ let tb='';G.forEach(g=>{const mxNi=Math.max(...g.s.map(x=>x.v[0]));tb+=`<tr class="grp" style="--gc:${g.c}"><td colspan="12"><span class="gl"><i></i>${g.n} (${g.s.length})</span></td></tr>`;
   g.s.forEach(x=>{tb+=`<tr style="--gc:${g.c}"><td class="id">${esc(x.id)}</td>${x.v.map((v,i)=>`<td class="n${i===0&&v===mxNi&&g.s.length>1?' mx':''}">${f2(v)}</td>`).join('')}<td class="n">${f2(x.sm)}</td><td class="n">${x.mc==null?'–':f2(x.mc)}</td></tr>`});
   if(g.s.length>1)tb+=`<tr class="avg"><td class="id">Rata-rata ${g.n.toLowerCase()}</td>${PL.map((p,i)=>`<td class="n">${f2(avg(g.s.map(x=>x.v[i])))}</td>`).join('')}<td class="n">${f2(avg(g.s.map(x=>x.sm)))}</td><td class="n">–</td></tr>`});
  h+=`<div class="card scroll" style="margin-top:14px"><h3>Hasil analisa per sampel (%)</h3><table>${th}${tb}</table><div class="note">S/M = SiO₂ ÷ MgO · MC = moisture content · rata-rata = rata-rata sederhana per kelompok (tanpa bobot tonase) · garis bawah = Ni tertinggi di kelompoknya.</div></div>`;
