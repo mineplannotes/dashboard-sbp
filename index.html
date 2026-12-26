@@ -190,18 +190,50 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 .scroll:has(table){max-height:min(72vh,680px);overflow:auto}
 @media(max-width:600px){.scroll:has(table){max-height:62vh}}
 .scroll table th{position:static}
-.scroll table tr:not(:has(td))>th{position:sticky;top:0;z-index:3;background:var(--card);box-shadow:inset 0 -1px 0 var(--line)}
-.scroll table tr>td:first-child,.scroll table tr>th:first-child{position:sticky;left:0;z-index:2;background:var(--card);box-shadow:inset -1px 0 0 var(--line),6px 0 8px -6px rgba(0,0,0,.35)}
-.scroll table tr:not(:has(td))>th:first-child{top:0;z-index:4;box-shadow:inset -1px -1px 0 var(--line),6px 0 8px -6px rgba(0,0,0,.35)}
-.scroll table tr.kdet>td:first-child,.scroll table td[colspan]:first-child{box-shadow:none}
-.scroll table tr.kdet>td:first-child{position:static}
+.scroll table .stk-h{position:sticky;z-index:3;background:var(--card);box-shadow:inset 0 -1px 0 var(--line)}
+.scroll table .stk-c{position:sticky;z-index:2;background:var(--card)}
+.scroll table .stk-h.stk-c{z-index:4}
+.scroll table .stk-edge{box-shadow:inset -1px 0 0 var(--line),6px 0 8px -6px rgba(0,0,0,.35)}
+.scroll table .stk-h.stk-edge{box-shadow:inset -1px -1px 0 var(--line),6px 0 8px -6px rgba(0,0,0,.35)}
 .scroll td[colspan]>.gl{position:sticky;left:16px;display:inline-block}
-.card.scroll{padding:0 0 14px;background-color:var(--card)}
-.card.scroll>h3:first-child{position:sticky;left:0;margin:0;padding:16px 16px 8px;background:var(--card);z-index:1}
-.card.scroll>:not(table):not(h3:first-child){margin-left:16px;margin-right:16px;position:sticky;left:16px}
+.scroll:not(.card)>p,.scroll:not(.card)>.note,.scroll:not(.card)>.sub,.scroll:not(.card)>div:not(:has(table)){position:sticky;left:0}
+.card.scroll{padding:0;background-color:var(--card)}
+.card.scroll>.stk-t,.card.scroll>.stk-b{position:sticky;left:0;z-index:6;background:var(--card);margin:0;padding-left:16px;padding-right:16px}
+.card.scroll>h3.stk-t:first-child{padding-top:16px;padding-bottom:8px}
+.card.scroll>.stk-t:not(h3){padding-bottom:8px}
+.card.scroll>.stk-b{padding-top:8px;padding-bottom:12px}
+.card.scroll>table:last-child{margin-bottom:10px}
 .card.scroll>table tr>:first-child{padding-left:16px}.card.scroll>table tr>:last-child{padding-right:16px}
 .card.scroll>table td[colspan]:first-child{padding-left:0}
 </style>
+<script>
+(function(){
+const num=s=>/^[\s\-–—\d.,%()+]*$/.test(s);
+function grid(t){const occ=[],res=[];[...t.rows].forEach((r,ri)=>{occ[ri]=occ[ri]||[];let c=0;[...r.cells].forEach(cell=>{while(occ[ri][c])c++;const cs=cell.colSpan||1,rs=cell.rowSpan||1;res.push({cell,ri,c,cs});for(let a=0;a<rs;a++){occ[ri+a]=occ[ri+a]||[];for(let b=0;b<cs;b++)occ[ri+a][c+b]=1}c+=cs})});return res}
+function lay(){document.querySelectorAll('.scroll').forEach(sc=>{const T=[...sc.querySelectorAll('table')],t=T[0];if(!t||!sc.offsetParent)return;let top=0;
+ if(sc.classList.contains('card')){const kids=[...sc.children],ti=kids.findIndex(k=>k===t||k.contains(t));
+  kids.forEach((k,i)=>{k.classList.toggle('stk-t',i<ti);k.classList.toggle('stk-b',i>ti);if(i<ti){k.style.top=top+'px';top+=k.offsetHeight}else k.style.top=''});
+  let bot=0;for(let i=kids.length-1;i>ti;i--){kids[i].style.bottom=bot+'px';bot+=kids[i].offsetHeight}}
+ T.forEach((t,ti2)=>{const top0=ti2===0?top:0; const rows=[...t.rows],hdr=new Set(rows.filter(r=>r.querySelector('th')&&!r.querySelector('td')).map(r=>r.rowIndex)),hTop={};let ht=top0;[...hdr].sort((a,b)=>a-b).forEach(ri=>{hTop[ri]=ht;ht+=rows[ri].offsetHeight});
+ const last=[...hdr].pop(),hr=last!=null?rows[last]:null;let n=1;
+ if(hr){const h0=(hr.cells[0]||{}).textContent||'',h1=(hr.cells[1]||{}).textContent||'',bd=rows.find(r=>r.querySelector('td')&&r.cells.length>2);
+  if(hr.cells.length>2&&((/^\s*(no\.?|#|tanggal|front)\s*$/i.test(h0)&&/dome|id|kode|sampel|sample|blok/i.test(h1)&&bd&&bd.cells[1]&&!num(bd.cells[1].textContent))||(h0.trim()&&!h1.trim())))n=2}
+ const ref=(hr&&[...hr.cells].slice(0,n).every(c=>(c.colSpan||1)==1))?hr:(rows.find(r=>r.cells.length>n&&[...r.cells].slice(0,n).every(c=>(c.colSpan||1)==1&&(c.rowSpan||1)==1))||rows[0]);
+ const L=[0];for(let i=1;i<n;i++)L[i]=L[i-1]+(ref&&ref.cells[i-1]?ref.cells[i-1].getBoundingClientRect().width:0);
+ const GR=grid(t),WC=Math.max(0,...GR.map(g=>g.c+g.cs));GR.forEach(({cell,ri,c,cs})=>{const h=hdr.has(ri);cell.classList.toggle('stk-h',h);cell.style.top=h?hTop[ri]+'px':'';
+  const k=c<n&&!(c===0&&cs>=WC&&WC>1);cell.classList.toggle('stk-c',k);cell.classList.toggle('stk-edge',k&&c+cs>=n);cell.style.left=k?L[c]+'px':''})});})}
+let tm;const go=()=>{clearTimeout(tm);tm=setTimeout(lay,60)};window.stkLay=go;
+new MutationObserver(m=>{if(m.some(x=>x.type==='childList'))go()}).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('resize',go);addEventListener('hashchange',go);document.addEventListener('toggle',go,true);addEventListener('load',go);go();
+const edge=(sc,d)=>(d<0&&sc.scrollTop<=0)||(d>0&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1);let st=null;
+document.addEventListener('touchstart',e=>{const sc=e.target.closest&&e.target.closest('.scroll');st=sc&&sc.scrollHeight>sc.clientHeight+1&&e.touches.length===1?{sc,x:e.touches[0].clientX,y:e.touches[0].clientY,ax:null}:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(!st)return;const x=e.touches[0].clientX,y=e.touches[0].clientY,dx=st.x-x,dy=st.y-y;if(st.ax===null){if(Math.abs(dx)+Math.abs(dy)<6)return;st.ax=Math.abs(dy)>=Math.abs(dx)?'y':'x'}if(st.ax!=='y')return;st.x=x;st.y=y;if(edge(st.sc,dy)){scrollBy(0,dy);e.preventDefault()}},{passive:false});
+document.addEventListener('touchend',()=>{st=null},{passive:true});
+document.addEventListener('wheel',e=>{const sc=e.target.closest&&e.target.closest('.scroll');if(!sc||sc.scrollHeight<=sc.clientHeight+1||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(edge(sc,e.deltaY)){scrollBy(0,e.deltaY);e.preventDefault()}},{passive:false});
+})();
+</script>
+
+
 
 
 <style id="grpcss">
@@ -1322,5 +1354,6 @@ window.kspShow=function(data){DD=data||DD;load();clearInterval(timer);timer=setI
 addEventListener('online',()=>{if(location.hash==='#kesiapan')load()});
 })();
 </script>
+
 </body>
 </html>
