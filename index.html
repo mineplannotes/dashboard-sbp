@@ -189,7 +189,7 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 <style id="sticky">
 :root{--navh:110px}
 .tabbar{z-index:40}
-.scroll:has(table){max-height:min(680px,calc(100dvh - var(--navh) - 24px));overflow:auto;overscroll-behavior:contain}
+.scroll:has(table){max-height:min(680px,calc(100dvh - var(--navh) - 24px));overflow:auto;overscroll-behavior-x:contain;overscroll-behavior-y:auto}
 @media(max-width:600px){.scroll:has(table){max-height:min(75vh,calc(100dvh - var(--navh) - 16px))}}
 .scroll.stk-v{touch-action:pan-x pinch-zoom}
 .scroll table th{position:static}
@@ -207,6 +207,8 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 .card.scroll>:not(table):not(h3):not(h2){padding-top:2px;padding-bottom:8px}
 .card.scroll>table:first-child{margin-top:6px}
 .card.scroll>table~:not(table){padding-top:8px;padding-bottom:12px}
+.card.scroll>p.sub,.card.scroll>.note,.scroll>.stk-note{color:color-mix(in srgb,var(--ink) 78%,var(--card));font-size:13px;line-height:1.5}
+.card.scroll>table~p.sub,.card.scroll>table~.note{border-top:1px solid var(--line)}
 .card.scroll>table:last-child{margin-bottom:10px}
 .card.scroll>table tr>:first-child{padding-left:18px}.card.scroll>table tr>:last-child{padding-right:18px}
 .card.scroll>table td[colspan]:first-child{padding-left:0}
@@ -217,7 +219,7 @@ if(mark.complete)go();else{mark.onload=go;mark.onerror=go}
 const num=s=>/^[\s\-–—\d.,%()+]*$/.test(s);
 function grid(t){const occ=[],res=[];[...t.rows].forEach((r,ri)=>{occ[ri]=occ[ri]||[];let c=0;[...r.cells].forEach(cell=>{while(occ[ri][c])c++;const cs=cell.colSpan||1,rs=cell.rowSpan||1;res.push({cell,ri,c,cs});for(let a=0;a<rs;a++){occ[ri+a]=occ[ri+a]||[];for(let b=0;b<cs;b++)occ[ri+a][c+b]=1}c+=cs})});return res}
 function prep(sc){sc.querySelectorAll('table>caption').forEach(c=>{const p=document.createElement('p');p.className=c.className||'sub';p.innerHTML=c.innerHTML;c.parentElement.before(p);c.remove()});
- sc.querySelectorAll('table').forEach(t=>{const tb=t.tBodies[t.tBodies.length-1];const r=tb&&tb.rows[tb.rows.length-1];if(r&&r.cells.length===1&&r.cells[0].colSpan>1&&/^\s*(…|\.\.\.|catatan|\*)/i.test(r.textContent)){const p=document.createElement('p');p.className='sub stk-note';p.innerHTML=r.cells[0].innerHTML;t.after(p);r.remove()}})}
+ sc.querySelectorAll('table').forEach(t=>{const tb=t.tBodies[t.tBodies.length-1];const r=tb&&tb.rows[tb.rows.length-1];if(r&&r.cells.length===1&&r.cells[0].colSpan>1&&(r.cells[0].classList.contains('foot')||/^\s*(…|\.\.\.|catatan|\*)/i.test(r.textContent))){const p=document.createElement('p');p.className='sub stk-note';p.innerHTML=r.cells[0].innerHTML;t.after(p);r.remove()}})}
 function lay(){const nv=document.querySelector('.tabbar');if(nv)document.documentElement.style.setProperty('--navh',Math.round(nv.getBoundingClientRect().height)+'px');
  document.querySelectorAll('.scroll').forEach(sc=>{if(sc.querySelector('table>caption')||sc.querySelector('table'))prep(sc);const T=[...sc.querySelectorAll('table')],t=T[0];if(!t||!sc.offsetParent)return;sc.classList.toggle('stk-v',sc.scrollHeight>sc.clientHeight+1);let top=0;
  if(sc.classList.contains('card')){const kids=[...sc.children],ti=kids.findIndex(k=>k===t||k.contains(t));
@@ -862,7 +864,7 @@ function attention(x){const t=T();const bd=(x.a2b||[]).filter(fo).filter(r=>r[6]
  const eu=(x.a2b||[]).filter(fo).filter(r=>r[7]>0&&(r[7]-r[6])/r[7]>=t.PA&&r[3]/r[7]<t.EU).sort((a,b)=>a[3]/a[7]-b[3]/b[7]);
  $('tEUlow').innerHTML='<thead><tr><th>Unit</th><th>EU</th><th>Working</th><th>Standby</th><th>Standby loss</th></tr></thead><tbody>'+(eu.slice(0,12).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="bad">${pc(r[3]/r[7])}</td><td>${f1(r[3])}</td><td>${f1(r[4])}</td><td>${f1(r[5])}</td></tr>`).join('')||'<tr><td colspan="5" class="l">Tidak ada.</td></tr>')+'</tbody>';
  const all=x.dt||[];const avg=all.length?all.reduce((s,r)=>s+r[2],0)/all.length:0;const low=all.filter(fo).filter(r=>r[2]<avg*t.rit_rendah).sort((a,b)=>a[2]-b[2]);
- $('tDTlow').innerHTML=`<caption class="sub" style="text-align:left">Rata-rata armada ${f1(avg)} rit/DT · batas ${f1(avg*t.rit_rendah)}</caption><thead><tr><th>DT</th><th>Ritase</th><th>Jam operasi</th><th class="l">Rute</th></tr></thead><tbody>`+(low.slice(0,12).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="bad">${f0(r[2])}</td><td>${f1(r[4])}</td><td class="l">${esc(r[7])}</td></tr>`).join('')||'<tr><td colspan="4" class="l">Tidak ada.</td></tr>')+(low.length>12?`<tr><td colspan="4" class="l sub">… dan ${low.length-12} DT lain (lihat Detail dump truck).</td></tr>`:'')+'</tbody>'}
+ $('tDTlow').innerHTML=`<caption class="sub" style="text-align:left">Rata-rata armada ${f1(avg)} rit/DT · batas ${f1(avg*t.rit_rendah)}</caption><thead><tr><th>DT</th><th>Ritase</th><th>Jam operasi</th><th class="l">Rute</th></tr></thead><tbody>`+(low.slice(0,12).map(r=>`<tr><td><b>${esc(r[0])}</b></td><td class="bad">${f0(r[2])}</td><td>${f1(r[4])}</td><td class="l">${esc(r[7])}</td></tr>`).join('')||'<tr><td colspan="4" class="l">Tidak ada.</td></tr>')+(low.length>12?`<tr><td colspan="4" class="l sub foot">Ditambah ${low.length-12} DT lain dengan ritase rendah; daftar lengkap pada tabel Detail Dump Truck.</td></tr>`:'')+'</tbody>'}
 function loaderT(x){const r=(x.loader||[]).filter(l=>!own||l[1]===own||(l[0]==='(kosong)'&&!own));const tot=r.reduce((s,l)=>s+l[2],0)||1;
  $('tLoad').innerHTML='<thead><tr><th>Loader</th><th>Owner</th><th>Ritase</th><th>Tonase (ton)</th><th>Porsi (%)</th></tr></thead><tbody>'+r.map(l=>`<tr><td><b>${esc(l[0])}</b></td><td>${esc(l[1]||'–')}</td><td>${f0(l[2])}</td><td>${f0(l[3])}</td><td>${pc(l[2]/tot)}</td></tr>`).join('')+'</tbody>'}
 function trend(){const i=days.indexOf(cur);const ds=days.slice(Math.max(0,i-6),i+1);const t=T();
